@@ -1,14 +1,117 @@
-.bar {
+/*
+ * The whole strip lives in the top ~22px, above where the header's logo and nav
+ * sit, so the runner crosses the page without colliding with the wordmark.
+ */
+.track {
   position: fixed;
   left: 0;
   top: 0;
   width: 100%;
-  height: 2px;
+  height: 22px;
   z-index: var(--z-progress);
+  pointer-events: none;
+}
+
+/* The ground he has already covered. */
+.bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
   background: var(--accent);
-  /* scaleX is compositor-only; animating width would relayout every frame. */
   transform: scaleX(0);
   transform-origin: 0 50%;
   will-change: transform;
-  pointer-events: none;
+}
+
+.runner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 22px;
+  will-change: transform;
+}
+
+.figure {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 20px;
+  height: 18px;
+  overflow: visible;
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.figure path {
+  fill: none;
+}
+
+/*
+ * A two-frame run cycle. Frame B is hidden until he is actually moving, at
+ * which point the two alternate — the oldest trick there is, and the only one
+ * that reads at 18px.
+ */
+.strideB {
+  opacity: 0;
+}
+
+.running .strideA {
+  animation: strideFlip 0.26s steps(1, end) infinite;
+}
+
+.running .strideB {
+  animation: strideFlip 0.26s steps(1, end) infinite reverse;
+}
+
+@keyframes strideFlip {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.ball {
+  position: absolute;
+  right: -1px;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(215, 255, 62, 0.5);
+}
+
+.running .ball {
+  animation: ballBob 0.26s ease-in-out infinite;
+}
+
+@keyframes ballBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.5px, -2px, 0);
+  }
+}
+
+/*
+ * Reduced motion keeps the progress meter — it carries real information — but
+ * drops the run cycle and the figure, leaving the plain hairline.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .runner {
+    display: none;
+  }
 }

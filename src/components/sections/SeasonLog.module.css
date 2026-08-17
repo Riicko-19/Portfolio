@@ -91,12 +91,18 @@
   color: var(--accent);
 }
 
+/* Word results rather than scores, so sized to fit the column: "FINALIST" is
+   eight characters where "4TH" is three, and would run past 120px at the
+   score size. */
 .result_outline {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3.4vw, 48px);
-  line-height: 0.9;
-  -webkit-text-stroke: 1.2px var(--text-primary);
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 1.1px var(--text-primary);
   color: transparent;
+  padding-top: 6px;
+  display: inline-block;
 }
 
 .result_note {
@@ -125,8 +131,12 @@
     padding-top: 0;
   }
 
-  .result_score,
-  .result_outline {
+  .result_score {
     font-size: 28px;
+  }
+
+  .result_outline {
+    font-size: 22px;
+    padding-top: 0;
   }
 }

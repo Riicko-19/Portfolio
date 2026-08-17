@@ -20,7 +20,7 @@ export const fixtures: Fixture[] = [
     years: '2024\n–25',
     title: 'Internal University Hackathons',
     detail: 'Presidency University, Bengaluru.',
-    result: { kind: 'outline', label: 'WIN' },
+    result: { kind: 'outline', label: 'FINALIST' },
   },
   {
     years: '2024',
@@ -41,7 +41,7 @@ export const trophies: Trophy[] = [
   },
   {
     kind: 'headline',
-    score: 'WIN',
+    score: 'FINALIST',
     title: 'Internal University Hackathons',
     detail: 'Presidency University, Bengaluru',
   },
