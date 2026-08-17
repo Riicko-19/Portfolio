@@ -43,28 +43,11 @@ export const tickerItems = [
   { text: 'GRADUATING MAY 2027', tone: 'bright' },
 ] as const
 
-export const benchLinks = [
-  { label: 'abiLang', href: 'https://github.com/Riicko-19/abiLang' },
-  { label: 'MIRA_C', href: 'https://github.com/Riicko-19/MIRA_C' },
-]
 
 export const offThePitch = {
   paragraphs: [
-    'Die-hard football fan, and the reason this site is a squad sheet. Most hours off the keyboard go to eFootball — building a team, reading a shape, working out which single player changes the whole system. Not far off architecting agents.',
-    'United, Madrid, Juventus, Liverpool, Chelsea. Beyond that: strategy, geopolitics, and complex real-world systems.',
-  ],
-  players: [
-    'Ronaldo',
-    'Neymar',
-    'Cantona',
-    'Pogba',
-    'Griezmann',
-    'Hazard',
-    'Bale',
-    'Marcelo',
-    'Cannavaro',
-    'Pirlo',
-    'Del Piero',
+    'I support football harder than I support most of my own opinions, which is why this site is a squad sheet. Away from the keyboard I play eFootball. I build the team, read the shape, and work out which single player changes the whole system.',
+    'I think about architecture the same way. Find the one piece everything else moves around, then build outward from it.',
   ],
 }
 

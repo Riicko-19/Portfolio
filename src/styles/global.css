@@ -1,7 +1,7 @@
 /* Every @import must come before any other rule, so the hand-written Anton
    face below sits under them rather than among them.
 
-   Self-hosted fonts — no CDN round-trip. Latin subsets only: the site has no
+   Self-hosted fonts, so no CDN round-trip. Latin subsets only: the site has no
    Cyrillic, Greek or Vietnamese copy, and shipping those @font-face rules
    would cost bytes nobody renders. */
 @import './tokens.css';
@@ -13,7 +13,7 @@
 @import '@fontsource/jetbrains-mono/latin-700.css';
 
 /* Anton is declared by hand rather than imported from @fontsource because it
-   sets the hero headline — the largest thing on the page, and so the most
+   sets the hero headline, the largest thing on the page, and so the most
    obvious thing to reflow when a font swaps in late. Serving it from public/
    gives it a stable URL that index.html can preload, putting it in flight
    before this stylesheet is even parsed. `fallback` then gives it a ~100ms
@@ -104,7 +104,7 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Custom cursor mode hides the native one — fine pointers only. */
+/* Custom cursor mode hides the native one, fine pointers only. */
 @media (pointer: fine) {
   html.has-custom-cursor,
   html.has-custom-cursor * {
@@ -112,23 +112,15 @@ html.lenis body {
   }
 }
 
-@keyframes marquee {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.25;
-    transform: scale(0.75);
-  }
-}
+/*
+ * Keyframes are deliberately NOT defined here.
+ *
+ * CSS Modules scopes animation names: a module writing `animation: pulse ...`
+ * is rewritten to `_pulse_<hash>`, which will never match a globally declared
+ * `@keyframes pulse`. The animation then silently resolves to nothing: no
+ * error, no warning, it just never plays. Every keyframe therefore lives in the
+ * module that uses it, where the name and the reference are scoped together.
+ */
 
 @media (prefers-reduced-motion: reduce) {
   *,

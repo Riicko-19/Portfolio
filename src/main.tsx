@@ -8,7 +8,7 @@ import './styles/global.css'
  *
  * Browsers restore the previous scroll position on reload, which lands you
  * mid-page with the intro playing over it and the pinned scene already part
- * way through — the site is one continuous sequence, so it should always begin
+ * way through. The site is one continuous sequence, so it should always begin
  * at the beginning. A real deep link (#squad) is left alone.
  */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'

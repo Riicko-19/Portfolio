@@ -4,7 +4,7 @@ import { clamp } from './math'
  * The opening move: a football drops in from above the fold, bounces once big
  * in the centre of the screen, then flies out to the cursor and becomes it.
  *
- * This owns the choreography only — where the ball should be this frame. The
+ * This owns the choreography only: where the ball should be this frame. The
  * renderer is BallCursor's problem, and the moment this reports it is finished
  * the ball carries on as the ordinary cursor from wherever the intro left it,
  * so the handoff has no seam.
@@ -71,7 +71,7 @@ export interface PointerSnapshot {
 
 /**
  * Resolves the spot the ball waits at when the page loads and the pointer has
- * not moved — the browser does not reveal cursor position until it does, so
+ * not moved. The browser does not reveal cursor position until it does, so
  * there is nothing to fly to yet.
  *
  * The anchor is a marker in the hero markup rather than a hard-coded

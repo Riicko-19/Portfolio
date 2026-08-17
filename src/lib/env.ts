@@ -1,7 +1,7 @@
 /**
  * Device capability detection.
  *
- * The page has three optional layers — the WebGL cursor, the Rive character and
+ * The page has three optional layers: the WebGL cursor, the Rive character and
  * smooth scroll. Each is gated here rather than at the call site, so "what runs
  * on a low-end phone" is one file to read, not a hunt through components.
  */
@@ -12,7 +12,7 @@ interface NavigatorWithHints extends Navigator {
 
 const mq = (query: string) => typeof window !== 'undefined' && window.matchMedia(query).matches
 
-/** Pointer that can hover precisely — mouse or trackpad, not a finger. */
+/** Pointer that can hover precisely: mouse or trackpad, not a finger. */
 export const hasFinePointer = () => mq('(pointer: fine)') && mq('(hover: hover)')
 
 export const prefersReducedMotion = () => mq('(prefers-reduced-motion: reduce)')

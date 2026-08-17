@@ -15,7 +15,7 @@ const SAFETY_MS = 3000
  * descendants, which would knock the character, the backdrop and the progress
  * bar out of viewport positioning for the duration of the fade.
  *
- * The safety timer is the important part — a stalled intro must never leave
+ * The safety timer is the important part. A stalled intro must never leave
  * someone staring at an empty screen.
  */
 export function IntroCurtain() {

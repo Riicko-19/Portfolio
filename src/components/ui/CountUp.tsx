@@ -15,7 +15,7 @@ interface Props {
 /**
  * Counts up to `value` when it scrolls into view.
  *
- * The markup ships with the final value already in place — correct for search
+ * The markup ships with the final value already in place, correct for search
  * engines, for reduced motion, and if the animation never runs. The count then
  * writes text directly to the node rather than through state, so sixty frames
  * of counting cost zero re-renders.

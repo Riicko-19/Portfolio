@@ -8,8 +8,8 @@ const GRACE_MS = 2000
  * Safety net for the pinned scene.
  *
  * The squad starts invisible and is revealed by the per-frame director. If that
- * loop never runs — requestAnimationFrame unavailable, blocked by an extension,
- * a WebGL context failure taking the frame down — the project cards would stay
+ * loop never runs (requestAnimationFrame unavailable, blocked by an extension,
+ * a WebGL context failure taking the frame down), the project cards would stay
  * invisible and the content would simply be lost.
  *
  * This waits for the first frame and, if none arrives while the page is

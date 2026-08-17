@@ -14,7 +14,7 @@ interface Props {
 
 /**
  * A physical-feeling key. Renders as an anchor because every use on the page
- * navigates somewhere — in-page anchors are routed through smooth scroll.
+ * navigates somewhere. In-page anchors are routed through smooth scroll.
  */
 export function Keycap({
   children,

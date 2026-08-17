@@ -15,7 +15,7 @@ export interface PointerState {
   /** Normalised to -1..1 across the viewport, for parallax. */
   nx: number
   ny: number
-  /** Eased copies of nx/ny — what animation should actually follow. */
+  /** Eased copies of nx/ny: what animation should actually follow. */
   sx: number
   sy: number
   /** True once the pointer has moved at least once. */

@@ -14,7 +14,7 @@ interface Props {
  * Phone and small-tablet version of the opening act.
  *
  * The pinned scene depends on a wide, tall stage and on scrubbing four screens
- * of scroll — neither of which is a good trade on a handset, where it costs
+ * of scroll, neither of which is a good trade on a handset, where it costs
  * fidelity and battery to fight the address bar. Here the same content is a
  * normal first screen followed by a plain grid of the same cards, opening the
  * same panels.

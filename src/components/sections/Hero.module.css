@@ -60,7 +60,7 @@
   display: inline-block;
   /* `both` holds the end state, so the letter stays put once it has landed. */
   animation: charRise 0.9s var(--ease-out) both;
-  /* Held at the first frame until the intro curtain lifts — otherwise the
+  /* Held at the first frame until the intro curtain lifts. Otherwise the
      headline rises behind it and is already in place on reveal. */
   animation-play-state: paused;
 }
@@ -137,7 +137,7 @@
 
 .statLabel {
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.18em;
   color: var(--text-muted);
 }
@@ -162,9 +162,9 @@
 .hint {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.2em;
-  color: var(--text-faint);
+  color: var(--text-quiet);
   text-transform: uppercase;
   padding-bottom: 6px;
 }
@@ -186,5 +186,18 @@
 
   .actions {
     gap: 12px;
+  }
+}
+
+/* Local, because CSS Modules scopes animation names. See styles/global.css. */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.75);
   }
 }

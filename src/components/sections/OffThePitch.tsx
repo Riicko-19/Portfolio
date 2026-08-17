@@ -2,7 +2,7 @@ import { offThePitch, profile } from '@/data/profile'
 import { Reveal } from '@/components/ui/Reveal'
 import styles from './OffThePitch.module.css'
 
-/** Football, the photo, and the players the team is built around. */
+/** Football, and the photo. */
 export function OffThePitch() {
   return (
     <section className={styles.section} aria-label="Off the pitch">
@@ -32,14 +32,6 @@ export function OffThePitch() {
             <span className={styles.number}>{profile.shirtNumber}</span>
           </div>
 
-          <span className={styles.label}>BUILD A TEAM AROUND</span>
-          <div className={styles.players}>
-            {offThePitch.players.map((player) => (
-              <span key={player} className={styles.player}>
-                {player}
-              </span>
-            ))}
-          </div>
         </Reveal>
       </div>
     </section>

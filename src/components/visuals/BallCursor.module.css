@@ -1,5 +1,5 @@
 /*
- * Sized for the ball at its largest — the intro bounce — and scaled down by
+ * Sized for the ball at its largest (the intro bounce) and scaled down by
  * transform for every other state, so the big ball is crisp and the 38px cursor
  * is a clean downscale rather than a stretched sprite.
  */

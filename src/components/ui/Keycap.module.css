@@ -33,7 +33,7 @@
   box-shadow: var(--shadow-pressed);
 }
 
-/* Accent cap — the primary action. */
+/* Accent cap: the primary action. */
 .accent {
   background: linear-gradient(180deg, var(--accent-key-top), var(--accent-key-bottom));
   color: var(--bg-page);
@@ -47,7 +47,7 @@
   color: var(--bg-page);
 }
 
-/* Dark cap — everything secondary. */
+/* Dark cap: everything secondary. */
 .dark {
   background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
   color: var(--text-primary);
@@ -70,7 +70,7 @@
   --throw: 5px;
 }
 
-/* Tile cap — the large two-line contact buttons. */
+/* Tile cap: the large two-line contact buttons. */
 .tile {
   --throw: 8px;
   flex-direction: column;

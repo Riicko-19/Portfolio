@@ -63,13 +63,13 @@
   max-width: 56ch;
 }
 
-/* Result column — one style per kind of outcome. */
+/* Result column: one style per kind of outcome. */
 .result_live {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.16em;
   color: var(--accent);
   padding-top: 8px;
@@ -108,7 +108,7 @@
 .result_note {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.16em;
   color: var(--text-rating);
   padding-top: 8px;
@@ -138,5 +138,18 @@
   .result_outline {
     font-size: 22px;
     padding-top: 0;
+  }
+}
+
+/* Local, because CSS Modules scopes animation names. See styles/global.css. */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.75);
   }
 }

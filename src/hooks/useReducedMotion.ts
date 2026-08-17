@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Tracks `prefers-reduced-motion` live — a user can flip it in OS settings
+ * Tracks `prefers-reduced-motion` live, since a user can flip it in OS settings
  * without reloading, and the page should respond.
  */
 export function useReducedMotion(): boolean {

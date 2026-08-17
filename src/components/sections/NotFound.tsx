@@ -10,7 +10,7 @@ const HOME = import.meta.env.BASE_URL
  * The 404 screen, in the same squad-sheet language as the site: a flag has gone
  * up on a page that was never on the team sheet.
  *
- * Deliberately light — no Rive artboards, no WebGL cursor. Someone who has hit
+ * Deliberately light: no Rive artboards, no WebGL cursor. Someone who has hit
  * a dead end wants a way back, not a second performance, and an error page is
  * the worst place to spend a megabyte.
  */
@@ -54,7 +54,7 @@ export function NotFound() {
 
         <p className={styles.lede}>
           That page isn’t on the team sheet. Either the link was mistyped, or it has been subbed
-          off. Nothing to see here — let’s get you back onside.
+          off. Nothing to see here. Let’s get you back onside.
         </p>
 
         {path && path !== HOME && (

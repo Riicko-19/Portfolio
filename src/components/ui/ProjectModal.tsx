@@ -6,7 +6,7 @@ import styles from './ProjectModal.module.css'
 
 interface Props {
   project: Project | null
-  /** The card that opened it — the panel scales out of this rect. */
+  /** The card that opened it. The panel scales out of this rect. */
   origin: HTMLElement | null
   /** True while the close animation plays, just before unmount. */
   closing?: boolean

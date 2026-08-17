@@ -5,11 +5,12 @@ import { pointer } from '@/lib/pointer'
 import { renderScale } from '@/lib/env'
 import { damp } from '@/lib/math'
 import { createBallIntro, type BallPose } from '@/lib/ballIntro'
+import { loadFootball } from '@/lib/footballModel'
 import { revealPage } from '@/lib/introGate'
 import styles from './BallCursor.module.css'
 
 /**
- * The canvas is sized for the ball at its largest — the intro bounce — and
+ * The canvas is sized for the ball at its largest (the intro bounce) and
  * scaled down from there, so the big ball is never a blown-up 38px sprite.
  */
 const BASE_PX = 220
@@ -65,8 +66,8 @@ function makeBallTexture(three: typeof THREE): THREE.CanvasTexture {
  * The cursor: a real football that rolls on the axis perpendicular to its
  * travel, so the direction of the roll always matches the direction of motion.
  *
- * It arrives via `ballIntro` — dropped in, bounced, then flown out to the
- * pointer — and takes over as the cursor from wherever that leaves it.
+ * It arrives via `ballIntro`, dropped in, bounced, then flown out to the
+ * pointer, and takes over as the cursor from wherever that leaves it.
  *
  * Only mounted on capable, fine-pointer devices (see `shouldRunCustomCursor`),
  * and three.js is imported dynamically so no phone ever downloads it.
@@ -82,10 +83,19 @@ export function BallCursor() {
     let cancelled = false
     const requestedAt = performance.now()
 
-    void import('three').then((three) => {
+    void import('three').then(async (three) => {
       if (cancelled) return
 
-      const texture = makeBallTexture(three)
+      // The real match-ball model, or null if it is missing or slow. Either way
+      // the cursor appears; only its level of detail differs.
+      const asset = await loadFootball(three)
+      if (cancelled) {
+        asset?.geometry.dispose()
+        asset?.map.dispose()
+        return
+      }
+
+      const texture = asset ? asset.map : makeBallTexture(three)
       const renderer = new three.WebGLRenderer({ canvas, alpha: true, antialias: true })
       renderer.setPixelRatio(renderScale(2))
       renderer.setSize(BASE_PX, BASE_PX, false)
@@ -99,7 +109,7 @@ export function BallCursor() {
         roughness: 0.46,
         metalness: 0.06,
       })
-      const geometry = new three.SphereGeometry(1.18, 42, 32)
+      const geometry = asset ? asset.geometry : new three.SphereGeometry(1.18, 42, 32)
       const ball = new three.Mesh(geometry, material)
       scene.add(ball)
       scene.add(new three.AmbientLight(0xffffff, 0.82))
@@ -132,7 +142,7 @@ export function BallCursor() {
       /** Hands the native cursor over to the ball, once the ball has reached it. */
       const captureCursor = () => document.documentElement.classList.add('has-custom-cursor')
 
-      // Until the ball actually arrives, the user keeps their real cursor —
+      // Until the ball actually arrives, the user keeps their real cursor,
       // taking it away for the length of the intro would leave them with no
       // pointer at all.
       if (!intro) captureCursor()
@@ -146,9 +156,10 @@ export function BallCursor() {
         captureCursor()
         revealPage()
       }
+      // Scrolling or clicking is a deliberate move past the intro. Keys are
+      // not: a stray Shift, Cmd or Tab is no reason to cut the entrance short.
       window.addEventListener('wheel', abortIntro, { passive: true, once: true })
       window.addEventListener('pointerdown', abortIntro, { passive: true, once: true })
-      window.addEventListener('keydown', abortIntro, { once: true })
 
       // Delegated, so links rendered later still grow the ball on hover.
       const onOver = (e: PointerEvent) => {
@@ -169,7 +180,7 @@ export function BallCursor() {
 
         if (intro) {
           pose = intro.update(delta, pointer)
-          // The bounce is done and the ball is on its way out — bring the page
+          // The bounce is done and the ball is on its way out, so bring the page
           // up behind it, so the two movements overlap instead of queueing.
           if (intro && intro.phase === 'seek') revealPage()
           if (!pose) {
@@ -232,7 +243,6 @@ export function BallCursor() {
         stopTick()
         window.removeEventListener('wheel', abortIntro)
         window.removeEventListener('pointerdown', abortIntro)
-        window.removeEventListener('keydown', abortIntro)
         document.removeEventListener('pointerover', onOver)
         document.removeEventListener('pointerout', onOut)
         document.documentElement.classList.remove('has-custom-cursor')
@@ -241,6 +251,13 @@ export function BallCursor() {
         texture.dispose()
         renderer.dispose()
       }
+    }).catch(() => {
+      // The model already falls back to a generated ball on its own, so
+      // reaching here means WebGL or three itself is unavailable. Leave the
+      // native cursor in place rather than hiding it behind one that will
+      // never be drawn.
+      document.documentElement.classList.remove('has-custom-cursor')
+      revealPage()
     })
 
     return () => {

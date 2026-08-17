@@ -9,7 +9,7 @@ const KEYCAPS_SRC = `${import.meta.env.BASE_URL}rive/keycaps.riv`
 /**
  * The pressable keycaps beside the contact tiles.
  *
- * This artboard is ~2.8MB — by far the heaviest asset on the site — and it sits
+ * This artboard is ~2.8MB, by far the heaviest asset on the site, and it sits
  * at the very bottom of the page. It is therefore fetched only once the contact
  * section is close to the viewport, so it never competes with the first screen.
  */

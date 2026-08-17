@@ -30,21 +30,52 @@ export async function mountRive({ src, canvas }: RiveMountOptions): Promise<() =
         const animations = instance.animationNames ?? []
         if (animations.length) instance.play(animations[0])
       }
-      instance.resizeDrawingSurfaceToCanvas()
+      resize()
+      // Again next frame. If load lands before layout has settled, the canvas
+      // still measures zero here, and Rive would size its drawing surface to
+      // 0x0 and paint nothing. The artboard stays blank until something else
+      // forces a resize, which is exactly what a reload does.
+      requestAnimationFrame(resize)
+    },
+    onLoadError: () => {
+      console.warn(`[rive] failed to load ${src}`)
     },
   })
 
-  const onResize = () => {
+  const resize = () => {
     try {
       instance.resizeDrawingSurfaceToCanvas()
     } catch {
       /* canvas detached mid-resize */
     }
   }
-  window.addEventListener('resize', onResize)
+
+  window.addEventListener('resize', resize)
+
+  // The real safety net: any time the canvas box changes, including the
+  // zero-to-real transition above, a font landing, or the intro curtain
+  // lifting, the drawing surface is re-matched to it.
+  let lastW = 0
+  let lastH = 0
+  const observer =
+    typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(([entry]) => {
+          const { width, height } = entry.contentRect
+          if (width <= 0 || height <= 0) return
+          // Resizing the surface writes back to the canvas, which the observer
+          // would see again; comparing against the last handled box keeps that
+          // from becoming a feedback loop.
+          if (Math.abs(width - lastW) < 1 && Math.abs(height - lastH) < 1) return
+          lastW = width
+          lastH = height
+          resize()
+        })
+      : null
+  observer?.observe(canvas)
 
   return () => {
-    window.removeEventListener('resize', onResize)
+    window.removeEventListener('resize', resize)
+    observer?.disconnect()
     try {
       instance.cleanup()
     } catch {
@@ -60,7 +91,7 @@ export async function mountRive({ src, canvas }: RiveMountOptions): Promise<() =
  *
  * The mapping is centred on the character, not on the page. Measuring the
  * cursor from the centre of the viewport would mean he only looks straight
- * ahead when the cursor sits at the middle of the page — so standing anywhere
+ * ahead when the cursor sits at the middle of the page, so standing anywhere
  * else, he would stare off to one side with the cursor right on his nose.
  * Offsetting from his own centre instead means he looks at the cursor, and a
  * cursor on top of him is met with a level gaze.

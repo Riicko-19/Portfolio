@@ -1,6 +1,6 @@
 export const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v))
 
-/** Smoothstep — the S-curve used for every "resolve into place" transition. */
+/** Smoothstep: the S-curve used for every "resolve into place" transition. */
 export const smoothstep = (t: number) => {
   const x = clamp(t)
   return x * x * (3 - 2 * x)

@@ -1,4 +1,4 @@
-/* Design tokens — the single source of truth for colour, type and motion.
+/* Design tokens: the single source of truth for colour, type and motion.
    Everything downstream reads these; never hard-code a hex in a component. */
 
 :root {
@@ -18,9 +18,14 @@
   --text-primary: #f2f5f8;
   --text-body: #c3cad8;
   --text-muted: #8a93a6;
+  /* Quiet, but still legible: the smallest labels on the page sit at ~5.3:1
+     against the background, where the old faint grey managed 2.7:1. */
+  --text-quiet: #78839b;
+  --text-dim: #6e7a94;
+  --text-rating: #7e889c;
+  /* Strokes only: outlined display type, never text. Too low-contrast to
+     read at label sizes, which is exactly what makes it work as an outline. */
   --text-faint: #4a5470;
-  --text-dim: #3a4460;
-  --text-rating: #5d6779;
 
   /* Accent */
   --accent: #d7ff3e;
@@ -54,7 +59,7 @@
   --dur-panel: 0.5s;
   --dur-curtain: 0.62s;
 
-  /* Stacking order — one place, so nothing fights */
+  /* Stacking order in one place, so nothing fights */
   --z-glow: 1;
   --z-grid: 2;
   --z-character: 3;

@@ -4,6 +4,9 @@ import { pointer } from '@/lib/pointer'
 import { onTick } from '@/lib/ticker'
 import { clamp, damp, range, smoothstep } from '@/lib/math'
 
+/** Mirrors --page-max in tokens.css: the width the content stops growing at. */
+const CONTENT_MAX = 1440
+
 /** Where each beat of the pinned scene lands, as a fraction of its scroll range. */
 const BEATS = {
   heroFadeStart: 0.02,
@@ -59,8 +62,16 @@ export function useSceneDirector(active: boolean, reduced: boolean): void {
       const driftX = pointer.sx * 14
       const driftY = pointer.sy * 10
 
-      // Resting pose: off to the right, vertically centred.
-      let targetX = vw * 0.78 - charSize / 2 + driftX
+      // Resting pose: off to the right of the hero copy, vertically centred.
+      //
+      // Anchored to the content column rather than the viewport. A plain
+      // fraction of the width reads correctly up to about 1440px and then keeps
+      // walking outward: on a 4K display it would strand the character hundreds
+      // of pixels beyond the text, alone in the margin. The column stops
+      // growing, so the character stops with it.
+      const contentWidth = Math.min(vw, CONTENT_MAX)
+      const contentRight = (vw + contentWidth) / 2
+      let targetX = contentRight - contentWidth * 0.22 - charSize / 2 + driftX
       let targetY = vh * 0.5 - charSize / 2 + driftY
       let targetScale = 1
 

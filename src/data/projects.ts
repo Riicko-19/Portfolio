@@ -3,7 +3,7 @@ import type { Project } from '@/types/content'
 /**
  * The five starters. `angle` places each card around the formation circle.
  *
- * Content tracks Abijith_G_Resume_Master.pdf — keep the two in step.
+ * Content tracks Abijith_G_Resume_Master.pdf. Keep the two in step.
  */
 export const projects: Project[] = [
   {
@@ -20,7 +20,7 @@ export const projects: Project[] = [
       'Designed a 12-agent Python pipeline using LangChain that converts unstructured regulatory documents into structured, source-linked outputs across international sources',
       'Implemented retrieval-augmented generation over the ingested corpus using vector embeddings and semantic search, retrieving relevant context for downstream LLM analysis',
       'Built the ingestion layer combining web scraping with LLM-driven document classification and metadata extraction',
-      'Assigned one processing stage per agent — retrieval, parsing, analysis, output — so every generated record traces back to its originating source document',
+      'Assigned one processing stage per agent (retrieval, parsing, analysis, output) so every generated record traces back to its originating source document',
       'Delivered end-to-end within the hackathon window and presented to judges, placing 4th nationally',
     ],
     stack: ['PYTHON', 'LANGCHAIN', 'RAG', 'LLM', 'NLP', 'REACT'],
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     role: 'MLOPS TOOLKIT · 34 TESTS',
     angle: 126,
     summary:
-      'Modular MLOps toolkit for reproducible, versioned ML workflows. Last line of defence — nothing ships unversioned.',
+      'Modular MLOps toolkit for reproducible, versioned ML workflows. Last line of defence. Nothing ships unversioned.',
     bullets: [
       'Built a modular toolkit standardising reproducible, versioned ML workflows with packaged artifacts, schema-driven YAML and JSON configuration validation and CLI-driven automation',
       'Implemented artifact and configuration versioning supporting experiment reproducibility and traceable model lineage across runs',
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     role: 'CONTAINERISED EXECUTION',
     angle: 54,
     summary:
-      'Containerised execution environment with structured monitoring. The holding midfielder — keeps every run reproducible and traceable.',
+      'Containerised execution environment with structured monitoring. The holding midfielder. Keeps every run reproducible and traceable.',
     bullets: [
       'Built a Docker-based isolated execution environment with automated workspace provisioning and container lifecycle management for reproducible experimentation',
       'Implemented a monitoring agent emitting structured logs and execution traces for activity and safety reporting, with a pluggable interface for LLM-based trace analysis',
@@ -79,12 +79,12 @@ export const projects: Project[] = [
   {
     id: 'aether',
     badge: '08 · CM',
-    panelBadge: '08 · CM · 2026 — PRESENT',
+    panelBadge: '08 · CM · 2026 · PRESENT',
     name: 'AETHER',
     role: 'HYBRID RAG · IN PLAY',
     angle: -18,
     summary:
-      'Patient Copilot — a hybrid RAG platform on FastAPI microservices. Collaborative, and still on the park.',
+      'Patient Copilot, a hybrid RAG platform on FastAPI microservices. Collaborative, and still on the park.',
     bullets: [
       'Hybrid retrieval-augmented generation platform built on a FastAPI microservice topology backed by PostgreSQL',
       'Collaborative build, in active development',

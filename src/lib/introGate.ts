@@ -8,9 +8,9 @@ import { shouldRunCustomCursor } from './env'
  * run their entrances behind the curtain and be sitting finished by the time it
  * lifted. Everything that animates on arrival waits on this gate instead.
  *
- * Only the devices that actually play the intro start closed. Everywhere else —
- * touch, reduced motion, low-end hardware — the gate is open from the first
- * call, so no content is ever held back for an intro that will not happen.
+ * Only the devices that actually play the intro start closed. On touch, under
+ * reduced motion, and on low-end hardware the gate is open from the first call,
+ * so no content is ever held back for an intro that will not happen.
  */
 
 const REVEALED_CLASS = 'page-revealed'
@@ -29,7 +29,7 @@ export function isRevealed(): boolean {
   return revealed as boolean
 }
 
-/** Open the gate. Idempotent — every trigger route calls it freely. */
+/** Open the gate. Idempotent, so every trigger route calls it freely. */
 export function revealPage(): void {
   ensureInitialised()
   if (revealed) return

@@ -93,29 +93,6 @@
   color: var(--accent);
 }
 
-.label {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.2em;
-  color: var(--text-muted);
-}
-
-.players {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.player {
-  font-family: var(--font-condensed);
-  font-weight: 600;
-  font-size: 17px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border: 1px solid var(--line-card);
-  padding: 7px 12px;
-}
-
 @media (max-width: 960px) {
   .split {
     grid-template-columns: 1fr;

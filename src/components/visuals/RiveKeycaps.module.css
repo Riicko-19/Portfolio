@@ -19,7 +19,7 @@
   display: block;
   mix-blend-mode: screen;
   /* contrast() drives the plate's glow down toward black, where screen blend
-     drops it, while pushing the lit caps up — so the caps survive and the fog
+     drops it, while pushing the lit caps up, so the caps survive and the fog
      around them does not. */
   filter: hue-rotate(185deg) saturate(1.7) contrast(1.75) brightness(0.96);
   mask-image: radial-gradient(ellipse 54% 50% at 50% 52%, #000 40%, transparent 92%);

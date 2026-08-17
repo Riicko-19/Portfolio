@@ -124,7 +124,7 @@
 
 /*
  * Rescue layout. Applied only when the per-frame director never produced a
- * frame on a visible page — the choreography is abandoned and the same content
+ * frame on a visible page. The choreography is abandoned and the same content
  * is laid out statically, so the projects are never lost to a stalled loop.
  * `!important` is required here: it has to beat the inline styles the director
  * may have written before it stopped.

@@ -1,22 +1,23 @@
 /*
- * The whole strip lives in the top ~22px, above where the header's logo and nav
- * sit, so the runner crosses the page without colliding with the wordmark.
+ * The strip sits in the top 14px, above where the header wordmark starts, so
+ * the ball crosses the page without running through the logo or the nav.
  */
 .track {
   position: fixed;
   left: 0;
   top: 0;
   width: 100%;
-  height: 22px;
+  height: 14px;
   z-index: var(--z-progress);
   pointer-events: none;
 }
 
-/* The ground he has already covered. */
+/* Ground covered. Sits at the foot of the strip so the ball rolls along the
+   top of it rather than hanging underneath. */
 .bar {
   position: absolute;
   left: 0;
-  top: 0;
+  bottom: 0;
   width: 100%;
   height: 2px;
   background: var(--accent);
@@ -25,93 +26,43 @@
   will-change: transform;
 }
 
-.runner {
+/* 12px tall in a 14px strip, so its base lands exactly on the 2px line. */
+.ball {
   position: absolute;
   left: 0;
   top: 0;
-  width: 20px;
-  height: 22px;
+  width: 12px;
+  height: 12px;
   will-change: transform;
 }
 
-.figure {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 20px;
-  height: 18px;
-  overflow: visible;
-  fill: var(--accent);
-  stroke: var(--accent);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.ballArt {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.figure path {
+.leather {
+  fill: var(--text-primary);
+}
+
+.panel {
+  fill: var(--bg-page);
+}
+
+.seam {
+  stroke: var(--bg-page);
+  stroke-width: 1.8;
   fill: none;
+  stroke-linecap: round;
 }
 
 /*
- * A two-frame run cycle. Frame B is hidden until he is actually moving, at
- * which point the two alternate — the oldest trick there is, and the only one
- * that reads at 18px.
- */
-.strideB {
-  opacity: 0;
-}
-
-.running .strideA {
-  animation: strideFlip 0.26s steps(1, end) infinite;
-}
-
-.running .strideB {
-  animation: strideFlip 0.26s steps(1, end) infinite reverse;
-}
-
-@keyframes strideFlip {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-.ball {
-  position: absolute;
-  right: -1px;
-  bottom: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 6px rgba(215, 255, 62, 0.5);
-}
-
-.running .ball {
-  animation: ballBob 0.26s ease-in-out infinite;
-}
-
-@keyframes ballBob {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(1.5px, -2px, 0);
-  }
-}
-
-/*
- * Reduced motion keeps the progress meter — it carries real information — but
- * drops the run cycle and the figure, leaving the plain hairline.
+ * Reduced motion keeps the meter (progress is real information) but a
+ * spinning ball is decoration, so it holds still and just slides.
  */
 @media (prefers-reduced-motion: reduce) {
-  .runner {
+  .ball {
     display: none;
   }
 }

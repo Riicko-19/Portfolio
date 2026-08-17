@@ -3,14 +3,14 @@ import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import styles from './Attributes.module.css'
 
-/** Skills as rated players — four departments, numbers instead of progress bars. */
+/** Skills as rated players. Five departments, numbers instead of progress bars. */
 export function Attributes() {
   return (
     <section id="attributes" className={styles.section}>
       <SectionHeading index="02" title="ATTRIBUTES" meta="RATED 0–99 · SELF-ASSESSED" />
 
       <Reveal as="p" className={styles.lede}>
-        Five departments. The numbers are honest, not flattering — anything at 85 or above is
+        Five departments. The numbers are honest, not flattering. Anything at 85 or above is
         something I have shipped with under pressure.
       </Reveal>
 

@@ -64,7 +64,7 @@
 
 .tileLabel {
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.22em;
   color: var(--text-muted);
 }
@@ -99,7 +99,7 @@
 
 .keycapsLabel {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.22em;
   color: var(--accent);
 }
@@ -117,5 +117,18 @@
 
   .tiles > * {
     flex: 1 1 100%;
+  }
+}
+
+/* Local, because CSS Modules scopes animation names. See styles/global.css. */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.75);
   }
 }

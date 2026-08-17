@@ -4,7 +4,7 @@ import { onReveal } from '@/lib/introGate'
 
 /**
  * Returns a ref to attach and a flag that flips true the first time the element
- * scrolls into view. It never flips back — reveals are one-way.
+ * scrolls into view. It never flips back. Reveals are one-way.
  *
  * Observation does not begin until the page is revealed. During the ball intro
  * the whole first screen is behind a curtain, and without this wait everything

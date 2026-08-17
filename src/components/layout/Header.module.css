@@ -56,7 +56,7 @@
   color: var(--accent);
 }
 
-/* Below tablet the section list is dropped rather than crushed — the page is a
+/* Below tablet the section list is dropped rather than crushed. The page is a
    single scroll and every section is reachable by scrolling. */
 @media (max-width: 860px) {
   .nav {

@@ -46,7 +46,7 @@ export function scrollToTarget(hash: string, offset = -70): void {
   }
 
   // Every caller passes a hash from the site's own data, but this is the one
-  // place a string reaches a DOM query — and querySelector throws on a
+  // place a string reaches a DOM query, and querySelector throws on a
   // malformed selector. Guarding it means a bad or hostile fragment can only
   // ever be a no-op, never an exception that takes the handler down.
   let el: Element | null = null

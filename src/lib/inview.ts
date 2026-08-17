@@ -83,7 +83,7 @@ export function observeOnce(el: Element, cb: Callback): () => void {
 }
 
 /**
- * Fire `cb` once when `el` comes within `margin` of the viewport — used to
+ * Fire `cb` once when `el` comes within `margin` of the viewport, used to
  * start fetching a heavy asset just before it is needed, rather than when it is
  * already on screen.
  */

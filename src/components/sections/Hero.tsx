@@ -29,7 +29,7 @@ function SplitWord({ text, outlined }: { text: string; outlined?: boolean }) {
 
 /**
  * The opening screen. Rendered inside the pinned scene on desktop and as a
- * plain first screen on compact layouts — it does not know which.
+ * plain first screen on compact layouts. It does not know which.
  */
 export function Hero() {
   const [introBefore, introAfter] = profile.intro.split(profile.introHighlight)
@@ -76,7 +76,7 @@ export function Hero() {
         <Keycap href={profile.resume} tone="dark" external>
           Résumé ↓
         </Keycap>
-        {/* Where the intro football waits if the pointer has not moved yet —
+        {/* Where the intro football waits if the pointer has not moved yet,
             beside the boots, as it were. Move this to move the resting spot. */}
         <span className={styles.restAnchor} data-ball-rest aria-hidden="true" />
         <span className={styles.hint}>He follows your cursor</span>

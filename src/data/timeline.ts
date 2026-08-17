@@ -13,7 +13,7 @@ export const fixtures: Fixture[] = [
     years: '2025',
     title: 'Cardano IBW Hackathon India',
     detail:
-      'Seraph — LangChain multi-agent RAG pipeline for document intelligence. Fourth of the national field.',
+      'Seraph: LangChain multi-agent RAG pipeline for document intelligence. Fourth of the national field.',
     result: { kind: 'score', label: '4TH' },
   },
   {
@@ -26,7 +26,7 @@ export const fixtures: Fixture[] = [
     years: '2024',
     title: 'Myna Seva Foundation (via AICTE), Bengaluru',
     detail:
-      'Web Development Intern — developed and maintained the organisation’s WordPress website, handling deployment and content updates.',
+      'Web Development Intern. Developed and maintained the organisation’s WordPress website, handling deployment and content updates.',
     result: { kind: 'note', label: '1 MONTH' },
   },
 ]
@@ -36,7 +36,7 @@ export const trophies: Trophy[] = [
     kind: 'headline',
     score: '4TH',
     title: 'Cardano IBW Hackathon India',
-    detail: '2025 · Seraph — multi-agent document intelligence pipeline',
+    detail: '2025 · Seraph, multi-agent document intelligence pipeline',
     highlight: true,
   },
   {
