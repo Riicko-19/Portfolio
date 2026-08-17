@@ -1,0 +1,11 @@
+# Netlify routing.
+#
+# Netlify already serves a root 404.html for unmatched paths, but this states it
+# explicitly so the behaviour does not depend on a platform default.
+#
+# Rules only apply when no real file exists at the path, so assets, resume.pdf
+# and the .riv artboards are served normally and never swallowed by this.
+#
+# The status really is 404, not a 302 to a pretty page: a redirect to a 200
+# response is a soft 404, which tells crawlers the broken URL is a real page.
+/*    /404.html    404

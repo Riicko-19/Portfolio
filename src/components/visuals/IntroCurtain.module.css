@@ -1,0 +1,19 @@
+/*
+ * Sits above everything except the ball, which plays on top of it.
+ * Opaque page colour, so during the intro the screen is only the ball.
+ */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-curtain);
+  background: var(--bg-page);
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity var(--dur-curtain) var(--ease-out);
+}
+
+.lifting {
+  opacity: 0;
+  /* Stops the spent curtain from swallowing clicks during its fade. */
+  pointer-events: none;
+}

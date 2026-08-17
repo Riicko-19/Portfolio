@@ -1,0 +1,141 @@
+/* Every @import must come before any other rule, so the hand-written Anton
+   face below sits under them rather than among them.
+
+   Self-hosted fonts — no CDN round-trip. Latin subsets only: the site has no
+   Cyrillic, Greek or Vietnamese copy, and shipping those @font-face rules
+   would cost bytes nobody renders. */
+@import './tokens.css';
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-700.css';
+
+/* Anton is declared by hand rather than imported from @fontsource because it
+   sets the hero headline — the largest thing on the page, and so the most
+   obvious thing to reflow when a font swaps in late. Serving it from public/
+   gives it a stable URL that index.html can preload, putting it in flight
+   before this stylesheet is even parsed. `fallback` then gives it a ~100ms
+   head start to arrive invisibly rather than flashing a substitute, while
+   still guaranteeing the headline appears if the request stalls. */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url('/fonts/anton-400.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Deliberately NOT `scroll-behavior: smooth`. CSS smooth scrolling animates
+     every programmatic scroll write, which fights Lenis frame for frame and can
+     wedge scrolling entirely. Easing is owned by Lenis, with an explicit
+     `behavior: 'smooth'` fallback in scrollToTarget when Lenis is off. */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* Stops iOS rubber-banding from exposing white behind the fixed layers. */
+  overscroll-behavior-y: none;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-soft);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-page);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Keyboard users get a visible ring; pointer users never see it. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Lenis owns the scroll position while it is active. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor mode hides the native one — fine pointers only. */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

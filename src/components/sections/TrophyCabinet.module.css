@@ -1,0 +1,75 @@
+.section {
+  max-width: var(--page-max-narrow);
+  margin: 0 auto;
+  padding: var(--section-gap) var(--gutter) 0;
+  scroll-margin-top: 60px;
+}
+
+/* Two up: the headline placements share the top row, certifications the second. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 26px;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  border: 1px solid var(--line-card);
+  background: rgba(9, 12, 20, 0.9);
+  padding: clamp(22px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+}
+
+.highlight {
+  background: linear-gradient(150deg, rgba(215, 255, 62, 0.1), rgba(9, 12, 20, 0.9));
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 80px);
+  line-height: 0.9;
+}
+
+.highlight .score {
+  color: var(--accent);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.detail {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.certs {
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.issuer {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.certList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 16px;
+  color: var(--text-body);
+}

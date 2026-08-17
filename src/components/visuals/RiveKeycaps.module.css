@@ -1,0 +1,27 @@
+.link {
+  position: relative;
+  display: block;
+  width: min(100%, 400px);
+}
+
+/*
+ * The artboard ships as violet keycaps on a dark plate lit by a pale glow,
+ * which on this page reads as a rectangular lightbox sitting in the panel.
+ *
+ * Screen blend drops the dark plate into the page background so there is no
+ * box left, and the radial mask feathers what remains of the glow before it
+ * reaches the artboard's straight edges. hue-rotate then carries the violet
+ * round to the site's acid lime.
+ */
+.canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: screen;
+  /* contrast() drives the plate's glow down toward black, where screen blend
+     drops it, while pushing the lit caps up — so the caps survive and the fog
+     around them does not. */
+  filter: hue-rotate(185deg) saturate(1.7) contrast(1.75) brightness(0.96);
+  mask-image: radial-gradient(ellipse 54% 50% at 50% 52%, #000 40%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 54% 50% at 50% 52%, #000 40%, transparent 92%);
+}

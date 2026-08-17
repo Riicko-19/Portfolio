@@ -1,0 +1,132 @@
+.section {
+  max-width: var(--page-max-narrow);
+  margin: 0 auto;
+  padding: var(--section-gap) var(--gutter) 0;
+  scroll-margin-top: 60px;
+}
+
+.lede {
+  margin: 0 0 26px;
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr) minmax(0, 120px);
+  gap: clamp(14px, 3vw, 28px);
+  align-items: start;
+  border-top: 1px solid var(--line-card);
+  padding: clamp(28px, 4vw, 44px) 0;
+  transition: background-color 0.3s ease;
+}
+
+.row:hover {
+  background: rgba(215, 255, 62, 0.02);
+}
+
+.years {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.4vw, 50px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 1.2px #48536f;
+  color: transparent;
+}
+
+.yearLine {
+  display: inline;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.8vw, 38px);
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+.detail {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 56ch;
+}
+
+/* Result column — one style per kind of outcome. */
+.result_live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  padding-top: 8px;
+}
+
+.pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+  flex: none;
+}
+
+.result_score {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.4vw, 48px);
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+.result_outline {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.4vw, 48px);
+  line-height: 0.9;
+  -webkit-text-stroke: 1.2px var(--text-primary);
+  color: transparent;
+}
+
+.result_note {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--text-rating);
+  padding-top: 8px;
+}
+
+.close {
+  border-top: 1px solid var(--line-card);
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: minmax(0, 88px) minmax(0, 1fr);
+  }
+
+  .result_live,
+  .result_score,
+  .result_outline,
+  .result_note {
+    grid-column: 2;
+    padding-top: 0;
+  }
+
+  .result_score,
+  .result_outline {
+    font-size: 28px;
+  }
+}

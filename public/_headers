@@ -1,0 +1,40 @@
+# Netlify response headers.
+#
+# The enforced CSP below is deliberately narrow: it only contains directives
+# that cannot break this site, because nothing here uses frames, <base>, plugins
+# or forms. The full policy ships as Report-Only alongside it — see the note at
+# the bottom before switching it on.
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://unpkg.com https://cdn.jsdelivr.net; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# Filenames are content-hashed, so these can never go stale.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# NOTES ON THE REPORT-ONLY POLICY
+#
+# style-src needs 'unsafe-inline' because the animation code writes transforms
+#   straight to element style attributes every frame; that is the whole reason
+#   scrolling costs no re-renders. Removing it would mean rebuilding the
+#   animation layer.
+# script-src needs 'wasm-unsafe-eval' because Rive runs as WebAssembly.
+# connect-src must allow unpkg and jsdelivr because @rive-app/canvas fetches
+#   its .wasm from a CDN at runtime rather than bundling it. Switching to
+#   @rive-app/canvas-single would remove both CDN origins and let connect-src
+#   drop to 'self' — see the security notes in README.md.
+# img-src allows githubusercontent for the profile photo. Self-hosting that
+#   image would let it drop to 'self' data:.
+#
+# Verify in a browser console with no violations reported before promoting
+# Report-Only to enforcing.

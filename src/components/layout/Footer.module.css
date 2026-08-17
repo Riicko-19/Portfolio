@@ -1,0 +1,23 @@
+.footer {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 60px var(--gutter) 70px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.top {
+  margin-left: auto;
+  color: var(--text-dim);
+}
+
+.top:hover {
+  color: var(--accent);
+}

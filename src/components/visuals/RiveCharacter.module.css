@@ -1,0 +1,37 @@
+.wrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(64vmin, 580px);
+  aspect-ratio: 1;
+  z-index: var(--z-character);
+  pointer-events: none;
+  /* The artboard sits on an opaque white plate; screen blend drops it out. */
+  mix-blend-mode: screen;
+  will-change: transform;
+  contain: layout paint;
+}
+
+/*
+ * Compact layout: the pinned choreography does not run, so he is parked in the
+ * bottom-right corner as ambient decoration behind the content.
+ */
+.compact {
+  left: auto;
+  right: -6vmin;
+  top: auto;
+  bottom: 4vh;
+  width: min(46vmin, 300px);
+  opacity: 0.75;
+  transform: none !important;
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Invert the black line-art to white, then crush the plate to pure black so
+     the screen blend leaves no visible box behind him. */
+  filter: invert(1) brightness(1.06) contrast(2.6);
+}

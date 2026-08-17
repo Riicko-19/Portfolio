@@ -1,0 +1,113 @@
+.section {
+  max-width: var(--page-max-narrow);
+  margin: 0 auto;
+  padding: var(--section-gap) var(--gutter) 0;
+  scroll-margin-top: 60px;
+}
+
+.lede {
+  margin: 0 0 26px;
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 24px 44px;
+  align-items: start;
+  border-top: 1px solid var(--line-card);
+  padding: clamp(26px, 4vw, 38px) 0;
+  transition: background-color 0.3s ease;
+}
+
+.row:hover {
+  background: rgba(215, 255, 62, 0.02);
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 34px;
+  align-items: baseline;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: clamp(18px, 2vw, 28px);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.rating {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-rating);
+  /* Sits like a shirt number above the shoulder of the name. */
+  transform: translateY(-0.7em);
+}
+
+.ratingTop {
+  color: var(--accent);
+}
+
+.locker {
+  border-bottom: 1px solid var(--line-card);
+}
+
+.locker .index {
+  color: var(--text-faint);
+}
+
+.lockerList {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text-muted);
+  max-width: 70ch;
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

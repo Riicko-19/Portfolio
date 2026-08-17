@@ -1,0 +1,17 @@
+/*
+ * Sized for the ball at its largest — the intro bounce — and scaled down by
+ * transform for every other state, so the big ball is crisp and the 38px cursor
+ * is a clean downscale rather than a stretched sprite.
+ */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 220px;
+  height: 220px;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s linear;
+  will-change: transform;
+}
