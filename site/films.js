@@ -1,5 +1,4 @@
 // The cover, the movie scenes between chapters, and the ending. Each begins as an inked panel, burns into film, and folds back.
-import {FILM} from './shaders.js';
 import {prologue} from './prologue.js';
 import {REELS,length,caption} from './cinema.js';
 // The portrait on the last page: a landscape picture, figure on the left, dark on the right.
@@ -16,12 +15,10 @@ async function portrait(){
   if(slim){x.fillStyle='#020307';x.fillRect(0,0,W,H);x.drawImage(i,0,-H*.035,W*.80,H*.80)}else x.drawImage(i,0,0,W,H);
   if(slim){const g=x.createLinearGradient(0,H*.47,0,H*.62);g.addColorStop(0,'#02030700');g.addColorStop(1,'#020307f0');x.fillStyle=g;x.fillRect(0,0,W,H)}
   return[c,d]}
-export function films(calm,gl,prog,paint,cin){
-  let film=null;const S={on:false,dark:false,cover:false,scale:.9,slow:0,px:0,py:0};
+export function films(calm,card,gl,film,paint,cin){
+  const S={on:false,dark:false,cover:false,scale:.9,slow:0,px:0,py:0};
   const list=[...document.querySelectorAll('.movie')].map(el=>({el,cv:el.querySelector('canvas'),hold:el.querySelector('.hold'),name:el.dataset.film,c:SCENES[el.dataset.film]??{u:{}},reel:REELS[el.dataset.film]?el.dataset.film:null,lines:[...el.querySelectorAll('.sub')],tex:null,asked:false,fresh:true,t0:-1}));
-  const tex=(src,unit=2)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
-    for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);return t};
-  const load=async src=>{const i=new Image();i.src=`img/${src}.webp`;await i.decode();return tex(i)};
+  const{tex,load}=card??{};
   // The name, as pictures the wind can take apart: in English, then in Kannada. They take turns in the same place, five seconds each.
   let title=null,other=null;const KN='ಅಭಿಜಿತ್',KF='"Anek Kannada","Noto Sans Kannada","Nirmala UI",sans-serif',EACH=5;
   async function write(){
@@ -34,16 +31,16 @@ export function films(calm,gl,prog,paint,cin){
     // the line about me keeps one place, clear of both names
     list[0].el.style.setProperty('--under',((Math.max(y+x.measureText(name).actualBoundingBoxDescent,at+K.actualBoundingBoxDescent)+f*.16)/h*100).toFixed(2)+'%');
     for(const t of[title,other])if(t)gl.deleteTexture(t);title=tex(c);other=tex(d);list.forEach(m=>m.fresh=true)}
-  if(gl){film=prog(FILM);gl.useProgram(film.p);for(const[n,i]of[['tA',0],['tD',1],['tT',3]])gl.uniform1i(film.u[n][0],i);write();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(write,200)})}
+  if(gl){write();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(write,200)})}
   const grey=gl&&(()=>{const c=document.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d');x.fillStyle='#595959';x.fillRect(0,0,2,2);return tex(c)})();
   const pro=film?prologue(calm,load):{on:false,burst:-1};if(!film)document.querySelector('#pro')?.remove(),document.documentElement.classList.remove('pre');S.pro=pro;let split=-1.2;
   S.draw=(dt,T,ptr)=>{
-    S.on=S.dark=S.cover=false;S.now=null;if(!film)return;
+    S.on=S.dark=S.cover=false;S.now=null;if(!film)return;if(!film.ok()){S.on=S.dark=pro.on;if(film.bad){document.body.classList.add('nogl');if(pro.on)document.querySelector('#pro button').click()}return}
     if(pro.on){const m=list[0],q=pro.draw(T,innerWidth<=760);S.on=S.dark=true;if(!pro.on||!q){if(pro.on){const x=m.cv.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,m.cv.width,m.cv.height)}return}
       gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,q.tex);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,grey);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,title??grey);paint(m.cv,film,{...BASE,...q.set,uPtr:[0,0],uT:T%1200,uK:0},innerWidth*S.scale,innerHeight*S.scale);return}
     const ph=innerHeight,pw=innerWidth,small=pw<=760;S.px+=((ptr.x/pw*2-1)-S.px)*(1-Math.exp(-dt*2.4));S.py+=((1-ptr.y/ph*2)-S.py)*(1-Math.exp(-dt*2.4));let busy=false;
     for(const m of list){const r=m.el.getBoundingClientRect();
-      if(!m.asked&&r.top<ph*2.5&&r.bottom>-ph*1.5){m.asked=true;if(m.reel)cin.ask(m.reel);else(last=>last?portrait().then(([a,b])=>[tex(a),tex(b)]):Promise.all([load(m.name),load(m.name+'-depth')]))(m.name==='end').then(t=>{m.tex=t;m.fresh=true}).catch(()=>{m.el.classList.add('plain');console.warn(`Picture "${m.name}" is missing.`)})}
+      if(!m.asked&&r.top<ph*2.5&&r.bottom>-ph*1.5){m.asked=true;if(m.reel)cin.ask(m.reel);else(last=>last?portrait().then(async([a,b])=>{await card.turn();return[tex(a),tex(b)]}):Promise.all([load(m.name),load(m.name+'-depth')]))(m.name==='end').then(t=>{m.tex=t;m.fresh=true}).catch(()=>{m.el.classList.add('plain');console.warn(`Picture "${m.name}" is missing.`)})}
       if(m.reel&&!m.tex&&cin.ready(m.reel)){m.tex=[];m.fresh=true}if(r.bottom<=0||r.top>=ph||!m.tex)continue;const c=m.c,first=m.name==='cover',last=m.name==='end';
       const k=calm?(last?1:.42):clamp(-r.top/Math.max(1,r.height-ph)),seen=Math.min(clamp(1-r.top/ph),clamp(r.bottom/ph));
       if(m.t0<0&&(!first||title))m.t0=T;const age=calm?9:T-m.t0,turn=first?calm?T/EACH:Math.max(0,age-1)/EACH:0,kn=first&&Math.floor(turn)%2===1,beat=turn%1*EACH;if(calm&&first&&m.kn!==kn){m.kn=kn;m.fresh=true}

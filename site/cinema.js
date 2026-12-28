@@ -95,25 +95,23 @@ export const REELS={
     {p:'dunes',s:8,at:[[.5,.5],[.5,.5]],ph:[.5,.5],z:[1,1.1],sp:'worm-mouth',sa:1,say:'Stand still. Let her talk to it.',u:{uDust:[.86,.58,.33],uVoid:1,uSunAt:[.5,.95],uSand:.9,uHor:.5,uTone:[.70,.40,.20]},on:(t,k)=>({uShake:2.2*(1-k)+.4}),fly:(t,k)=>[[.5,mix(.02,.50,ease(clamp(k*1.7))),mix(.70,1.32,ease(clamp(k*1.25))),.05*Math.sin(t*.8),0,1,mix(.62,.08,ease(clamp(k*1.5))),1]]}]}};
 export const length=n=>REELS[n].shots.reduce((a,s)=>a+s.s,0);
 export const caption=(el,q)=>{const k=q.text+'|'+q.sub;if(el.dataset.k!==k){el.dataset.k=k;el.textContent=q.text;if(q.sub){const s=document.createElement('small');s.textContent=q.sub;el.append(s)}}el.classList.toggle('shout',q.shout)};
-export function cinema(calm,gl,prog,paint){
-  let P=null;const T={},C={};if(gl)setTimeout(()=>{try{get()}catch(e){console.error(e)}},1800);
-  const get=()=>{if(!P){P=prog(CINE);gl.useProgram(P.p);[['tA',0],['tD',1],['tS',2],['tB',3]].forEach(([n,i])=>P.u[n]&&gl.uniform1i(P.u[n][0],i))}return P};
-  const load=(n,sprite)=>T[n]??=(()=>{const r={t:null};r.ready=(async()=>{const i=new Image();i.src=`img/${n}.webp`;await i.decode();const t=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!!sprite);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
-    for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);if(sprite)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,sprite?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);r.t=t})().catch(()=>{r.bad=true;console.warn(`Picture "${n}" is missing.`)});return r})();
+export function cinema(calm,card,gl,paint){
+  const P=card?.prog(CINE,{tA:0,tD:1,tS:2,tB:3}),T={},C={};
+  const load=(n,sprite)=>T[n]??=(()=>{const r={t:null};card.load(n,sprite).then(t=>r.t=t).catch(()=>{r.bad=true;console.warn(`Picture "${n}" is missing.`)});return r})();
   const parts=s=>[load(s.p),load(s.dn??s.p+'-depth'),s.sp?load(s.sp==='ship'?'ship-hull':s.sp,true):null,s.up?load(s.up):null];
   const S={ // where in the cutscene a given second falls
     find(n,t){const L=REELS[n].shots;let i=0;while(i<L.length-1&&t>=L[i].s){t-=L[i].s;i++}return{i,s:L[i],t:Math.min(t,L[i].s),last:i===L.length-1}},
     ask(n){if(gl&&!C[n]){C[n]=true;REELS[n].shots.forEach(parts)}},
-    ready:n=>gl&&REELS[n].shots.every(s=>parts(s).every(p=>!p||p.t||p.bad)),
+    ready:n=>gl&&C[n]&&P.ok()&&REELS[n].shots.every(s=>parts(s).every(p=>!p||p.t||p.bad)),
     // lines: [from, to, words, English meaning, shouted]; a shot without them shows its one caption throughout
     say(n,t){const f=S.find(n,t),L=f.s.lines,l=L?(calm?L.at(-1):L.findLast(l=>f.t>=l[0])??L[0]):[0,f.s.s],u=f.t-l[0],d=l[1]-l[0];return{text:l[2]??f.s.say,sub:l[3]??'',shout:l[4]??(!L&&!!f.s.shout),show:calm?1:ease(clamp((u-(l[0]?.1:.9))/.6))*(1-ease(clamp((u-d+.75)/.5)))}},
     // o: ptr, ink, open, bars, hold (keep the last shot from fading out)
     draw(cv,n,sec,time,w,h,o={}){
-      if(!gl)return false;const f=S.find(n,sec),s=f.s,x=parts(s);if(!x[0].t||!x[1].t||x[2]&&!x[2].t)return false;const pr=get(),t=calm?s.s*.62:f.t,k=t/s.s,e=.35*ease(k)+.65*k,small=w/h<.9;
+      if(!P?.ok())return false;const f=S.find(n,sec),s=f.s,x=parts(s);if(!x[0].t||!x[1].t||x[2]&&!x[2].t)return false;const t=calm?s.s*.62:f.t,k=t/s.s,e=.35*ease(k)+.65*k,small=w/h<.9;
       x.forEach((q,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,q?.t??x[0].t)});
       const edge=calm?0:Math.max(f.i||!o.soft?1-ease(clamp(f.t/.55)):0,f.last?(o.hold?0:ease(clamp((f.t-s.s+1.2)/1.1))):ease(clamp((f.t-s.s+.45)/.4))),white=s.white&&!calm?ease(clamp((k-.66)/.34)):0;
       const at=two(s.at,e),A=new Float32Array(20),B=new Float32Array(20);(s.fly?.(t,k,calm?0:time)??[]).slice(0,5).forEach((a,i)=>{A.set(a.slice(0,4),i*4);B.set(a.slice(4),i*4)});if(small)at[0]=mix(s.ph[0],s.ph[1],e);
-      paint(cv,pr,{...BASE,uAsp:s.asp??2400/1004,...s.u,...(s.on?.(t,k)),uFocus:at,uZoom:mix(s.z[0],s.z[1],e),uPan:s.pan?two(s.pan,e):[0,0],uPush:s.push?mix(s.push[0],s.push[1],e):0,uSA:s.sa??1,uGrid:s.grid??[1,1],uA:A,uB:B,uPtr:o.ptr??[0,0],uT:calm?20:time%1200,uInk:o.ink??0,uOpen:o.open??1,uBars:small?0:o.bars??1,uFit:small?.62:1,uDim:s.white?(f.i?1-ease(clamp(f.t/.55)):edge*(o.hold?0:0)):edge,uWhite:o.hold?white*.9:white},w,h);return true}};
+      paint(cv,P,{...BASE,uAsp:s.asp??2400/1004,...s.u,...(s.on?.(t,k)),uFocus:at,uZoom:mix(s.z[0],s.z[1],e),uPan:s.pan?two(s.pan,e):[0,0],uPush:s.push?mix(s.push[0],s.push[1],e):0,uSA:s.sa??1,uGrid:s.grid??[1,1],uA:A,uB:B,uPtr:o.ptr??[0,0],uT:calm?20:time%1200,uInk:o.ink??0,uOpen:o.open??1,uBars:small?0:o.bars??1,uFit:small?.62:1,uDim:s.white?(f.i?1-ease(clamp(f.t/.55)):edge*(o.hold?0:0)):edge,uWhite:o.hold?white*.9:white},w,h);return true}};
   return S}
 
 // The full-screen player: play, pause, next shot, and a line that shows how far along it is.

@@ -10,7 +10,7 @@ export function ride(){
   const place=(i,z)=>({i,z,x:S.x+(i%2?-1:1)*(22+6*((i*7)%3)),s:1});
   const look=()=>{if(S.over)return;S.over=true;hint.textContent='';$('#dive').classList.add('up')};
   skip.onclick=look;
-  return{skip:look,get got(){return S.next??0},get arrived(){return S.up>=1},get up(){return S.up},
+  return{skip:look,get got(){return S.next??0},get arrived(){return S.up>=1},get up(){return S.up},get over(){return S.over},
     open(){S={on:true,x:0,lean:0,go:0,v:8,next:0,list:[],over:false,keys:false,up:0,wait:0,missed:false};names.forEach(n=>n.classList.remove('lit'));hint.textContent=matchMedia('(pointer:coarse)').matches?'Steer into the burning spice. Slide a finger left or right.':'Steer into the burning spice. Move the mouse, or use the arrow keys.'},
     close(){S.on=false},
     /** the same view once the page has taken over: standing still, sun going down */

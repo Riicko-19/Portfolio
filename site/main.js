@@ -1,4 +1,5 @@
-import {VS,SCENE,PLATE} from './shaders.js';
+import {SCENE,PLATE,FILM} from './shaders.js';
+import {gpu} from './gpu.js';
 import {stone} from './stone.js';
 import {archive} from './archive.js';
 import {chapters} from './chapters.js';
@@ -14,8 +15,8 @@ import {RIDE} from './elements.js';
 const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k,ease=k=>k*k*(3-2*k);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const G=document.createElement('canvas'),gl=G.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'high-performance'});
-function prog(fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const a=gl.getActiveUniform(p,i);u[a.name]=[gl.getUniformLocation(p,a.name),a.type]}return{p,u}}
-let scene;if(gl)scene=prog(SCENE);else document.body.classList.add('nogl');
+const card=gl&&gpu(gl);if(!gl)document.body.classList.add('nogl');
+const scene=card?.prog(SCENE,{},true),film=card?.prog(FILM,{tA:0,tD:1,tT:3}),plate=card?.prog(PLATE,{tA:0,tD:1}); // scene: the simpler live version, built only if a picture is late or missing
 // The Blender renders, one per panel. Until one has loaded (or if it cannot), the simpler live version stands in.
 // Each pic keeps the camera it was rendered with, so live effects land in the right place.
 const FLAT={uRo:[0,0,0],uTa:[0,0,1],uF:1,uDep:[5,5],uShield:0,uFrame:-1},ARENA={...FLAT,uAsp:2.409,uLift:1.5,uTone:[.45,.45,.45]};
@@ -43,18 +44,15 @@ const PICS={
   maw:{src:'maw',cam:{...FLAT,uAsp:1,uLift:1.35,uTone:[.62,.36,.19]},move:k=>[0,0,mix(.1,1.5,k)]},
   reins:{src:'rise-ink',cam:{...FLAT,uAsp:16/9,uZoom:3.1,uPan:[.32,2.02],uLift:1.35,uTone:[.70,.40,.20]},move:k=>[0,0,mix(0,.25,k)]},
   back:{src:'back',cam:{...FLAT,uAsp:2.4,uLift:1.45,uTone:[.66,.38,.20],uDust:[1,.75,.45]},move:k=>[mix(-.1,.1,k),0,mix(0,.35,k)]}};
-let plate=null,rideP=null,wormTex=null,noRide=!gl;const readyRide=()=>{if(!rideP&&!noRide)try{rideP=prog(RIDE);gl.useProgram(rideP.p);gl.uniform1i(rideP.u.tA[0],0)}catch(e){noRide=true;console.error(e)}return!!rideP};
+let wormTex=null;
 const need=n=>{const c=PICS[n];if(!gl||!c||c.asked)return;c.asked=true;Promise.all([grab(c.src),c.dep?grab(c.dep):null]).then(t=>c.tex=t).catch(()=>console.warn(`Render "${c.src}" is missing, using the live version.`))},grabbed={};let grab;
-if(gl){const load=src=>new Promise((ok,no)=>{const i=new Image(),t=gl.createTexture();i.onload=()=>{gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);ok(t)};i.onerror=no;i.src=`img/${src}.webp`});
-  plate=prog(PLATE);gl.useProgram(plate.p);gl.uniform1i(plate.u.tA[0],0);gl.uniform1i(plate.u.tD[0],1);
-  load('worm-back').then(t=>wormTex=t).catch(()=>{});setTimeout(readyRide,3200);
-  grab=src=>grabbed[src]??=load(src)}
+if(gl){card.load('worm-back').then(t=>wormTex=t).catch(()=>{});grab=src=>grabbed[src]??=card.load(src)}
 const pic=(name,k,extra)=>{const c=PICS[name];gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,c.tex[0]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,c.tex[1]??c.tex[0]);
   return{uTone:[.36,.52,.54],uDust:[.75,.92,1],uLamp:[0,0,0],uPan:[0,0],uZoom:1,uBreach:0,uHit:none,uInk:1,...c.cam,uMove:c.move(k),...(c.frame&&{uFrame:c.frame(k)}),...(c.shield&&{uShield:c.shield(k)}),...(c.pan&&{uPan:c.pan(k)}),...extra}};
 const look={x:0,y:0};
 // Every picture is drawn on one hidden canvas and copied to where it belongs.
 function paint(cv,pr,set,w,h){
-  if(!gl)return;w=Math.max(2,Math.round(w));h=Math.max(2,Math.round(h));
+  if(!pr?.ok())return;w=Math.max(2,Math.round(w));h=Math.max(2,Math.round(h));
   if(G.width<w||G.height<h){G.width=Math.max(G.width,w);G.height=Math.max(G.height,h)}
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   gl.viewport(0,0,w,h);gl.useProgram(pr.p);
@@ -128,10 +126,10 @@ function swallow(){
   })(t0)}
 
 // The dive
-const dive=$('#dive'),dc=$('#dc'),tip=$('#tip'),hint=$('#hint'),sand=stone(calm),hall=archive(calm),eye=tower(calm),rider=ride(),heaven=sky(calm,paint),cin=cinema(calm,gl,prog,paint),screen_=player(calm,cin);let gate=$('#gate'),enter=$('.enter');
+const dive=$('#dive'),dc=$('#dc'),tip=$('#tip'),hint=$('#hint'),sand=stone(calm),hall=archive(calm),eye=tower(calm),rider=ride(),heaven=sky(calm,paint),cin=cinema(calm,card,gl,paint),screen_=player(calm,cin);let gate=$('#gate'),enter=$('.enter');
 const D={name:'shield',card:0,on:false,p:0,dir:0,scale:.75,hits:Float32Array.from(none),hi:0,breach:0,inside:0,tx:0,ty:1.3,px:0,py:0,sp:0,blocked:0,seen:false,cool:0};
 const toUV=(x,y)=>[(2*x-innerWidth)/innerHeight,(innerHeight-2*y)/innerHeight];
-document.querySelectorAll('.enter').forEach(b=>b.onclick=()=>{if(b.dataset.dive==='ride'){ridden();if(calm||!readyRide()){land();return}}enter=b;gate=b.closest('.panel,.hold');D.name=b.dataset.dive;D.card=0;D.on=true;D.dir=1;D.p=calm?1:0;D.breach=D.inside=D.blocked=D.sp=0;D.hits.set(none);D.tx=-1.1;D.ty=-.5;D.moved=false;dive.hidden=false;dive.className=D.name;document.body.classList.add('held');lastY=scrollY;
+document.querySelectorAll('.enter').forEach(b=>b.onclick=()=>{if(b.dataset.dive==='ride'){ridden();if(calm||noRide()){land();return}}enter=b;gate=b.closest('.panel,.hold');D.name=b.dataset.dive;D.card=0;D.on=true;D.dir=1;D.p=calm?1:0;D.breach=D.inside=D.blocked=D.sp=0;D.hits.set(none);D.tx=-1.1;D.ty=-.5;D.moved=false;dive.hidden=false;dive.className=D.name;document.body.classList.add('held');lastY=scrollY;
   for(const c of dive.querySelectorAll('.card'))c.classList.toggle('now',c.dataset.for===D.name);$('#show').textContent='Show the project';
   if(D.name==='stone'){dive.setAttribute('aria-label','AbiLang');hint.textContent='';sand.open();sand.focus()}
   else if(D.name==='archive'){dive.setAttribute('aria-label','Seraph');hall.open();$('#light').focus({preventScroll:true})}
@@ -148,8 +146,8 @@ const hooks=$('[data-dive=ride]'),hookPanel=hooks.closest('.panel');let rode=fal
 {const settle=()=>{settled=true};if(document.readyState==='complete')settle();else addEventListener('load',()=>setTimeout(settle,400));for(const e of['wheel','touchmove','pointerdown','keydown'])addEventListener(e,settle,{once:true,passive:true,capture:true})} // a visitor who is already moving does not have to wait for that
 function ridden(){rode=true;hooks.textContent='Ride again'}
 function hookVisitor(){const r=hookPanel.getBoundingClientRect(),at=r.top+r.height/2-innerHeight/2,came=wasBelow!==null&&wasBelow>0&&at<=0;wasBelow=at;
-  if(!came||!settled||rode||taking||calm||noRide)return;taking=true;need('back');document.body.classList.add('held');scrollTo({top:scrollY+at,behavior:'instant'});lastY=scrollY;wasBelow=0;speak('She is holding out the hooks. Take them.',2,8);
-  setTimeout(()=>{taking=false;hooks.click();if(!D.on)document.body.classList.remove('held')},900)}
+  if(!came||!settled||rode||taking||calm||noRide())return;taking=true;need('back');readyRide();const from=performance.now();document.body.classList.add('held');scrollTo({top:scrollY+at,behavior:'instant'});lastY=scrollY;wasBelow=0;speak('She is holding out the hooks. Take them.',2,8);
+  const go=()=>{if(!readyRide()&&!noRide()&&performance.now()-from<9000){setTimeout(go,60);return}taking=false;hooks.click();if(!D.on)document.body.classList.remove('held')};setTimeout(go,900)}
 /** the ride is over: the page takes the same view and carries on from there */
 function land(){D.on=false;D.dir=0;D.p=0;rider.close();snd.stir();dive.hidden=true;dive.className='';document.body.classList.remove('held');scrollTo({top:heaven.rest(),behavior:'instant'});lastY=scrollY;wasBelow=-1;vel=avg=heat=told=0;$('#sky').classList.add('lit');$('#sky h2').focus({preventScroll:true})}
 const E={x:0,y:-.075,rx:.44,ry:.57}; // where the shield sits on screen
@@ -191,7 +189,8 @@ new MutationObserver(()=>{const t=$('#said').textContent;if(t&&t!==heard.said)sn
 new MutationObserver(()=>{if($('#watch').className==='said'){snd.hit('zap');snd.hit('good')}}).observe($('#watch'),{attributes:true,attributeFilter:['class']});
 new MutationObserver(L=>{for(const m of L){const c=m.target.classList;if(c.contains('kept'))snd.hit('good');else if(c.contains('ash'))snd.hit('flame')}}).observe($('#pages'),{attributes:true,attributeFilter:['class'],subtree:true});
 $('#again').addEventListener('click',()=>snd.hit('pages'));$('#show').addEventListener('click',()=>snd.hit('page'));$('#next').addEventListener('click',()=>snd.hit('page'));document.querySelectorAll('.enter').forEach(b=>b.addEventListener('click',()=>snd.hit('whoosh')));
-const story=chapters(calm,gl,prog,paint,cin),reel=films(calm,gl,prog,paint,cin);
+const story=chapters(calm,card,gl,paint,cin),reel=films(calm,card,gl,film,paint,cin);
+const rideP=card?.prog(RIDE,{tA:0}),readyRide=()=>!!rideP?.ok(),noRide=()=>!rideP||rideP.bad;
 let prev=performance.now(),slow=0,spoke=null;
 let near=null;
 // How fast the page may move, in screens a second: slowest while a scene's song is loading or has just begun, a little quicker after that, and quicker still without sound.
@@ -220,7 +219,7 @@ function frame(now){
         if(PICS.tower.tex)paint(dc,plate,pic('tower',0,{uZoom:z,uPan:pan,uT:calm?1:T,uInk:1-clamp((D.p-.25)/.75),uHit:none}),w*D.scale,h*D.scale);
         if(open)eye.draw(dt)}
       else if(D.name==='ride'){
-        const u=rider.draw(open?dt:0,T,ptr);if(rider.up>0)document.body.classList.add('dark');if(rider.arrived){land();heaven.draw(0,T,view());requestAnimationFrame(frame);return}
+        const u=rider.draw(open&&(readyRide()||noRide()||rider.over)?dt:0,T,ptr);if(noRide())rider.skip();if(rider.up>0)document.body.classList.add('dark');if(rider.arrived){land();heaven.draw(0,T,view());requestAnimationFrame(frame);return}
         if(wormTex??PICS.back.tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,wormTex??PICS.back.tex[0]);paint(dc,rideP,{...u,uPtr:[0,0],uT:calm?1:T%1200,uK:0,uOpen:1,uBeat:0,uInk:1-clamp((D.p-.25)/.75)},w*D.scale*.85,h*D.scale*.85)}}
       else if(D.name==='stone'){
         D.card+=((dive.classList.contains('in')?1:0)-D.card)*(calm?1:1-Math.exp(-dt*3.5));const mv=[look.x*1.8,look.y*1.4,0],pan=[-.44*wide*D.card,0],zm=1-.06*wide*D.card;
