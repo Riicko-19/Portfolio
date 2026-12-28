@@ -1,9 +1,8 @@
-node_modules
-dist
-dist-ssr
-*.local
-.DS_Store
-.vscode/*
-!.vscode/extensions.json
-.idea
-*.log
+# working files that stay on this computer
+/refs/
+/blender/out/
+/.claude/
+*-preview.png
+__pycache__/
+/STORYBOARD.md
+/VISUAL_GUIDE.md

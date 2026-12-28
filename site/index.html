@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abijith</title>
+<meta name="description" content="Final-year Computer Science student (AI and ML) in Bengaluru. Four projects, told as a comic you can step inside.">
+<meta name="theme-color" content="#04060c">
+<meta property="og:title" content="Abijith"><meta property="og:description" content="Final-year Computer Science student (AI and ML) in Bengaluru. Four projects, told as a comic you can step inside."><meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@1,700&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!location.hash)document.documentElement.classList.add("pre")</script>
+<noscript><style>#pro{display:none}</style></noscript>
+</head>
+<body>
+<div id="pro"><p aria-live="polite"></p><small></small><button type="button">Skip the opening</button></div>
+<header>
+  <a class="name" href="#top">Abijith</a>
+  <nav>
+    <button class="snd" type="button" data-on="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9q2 3 0 6M18.5 6.5q4 5.500 0 11"/><path class="x" d="M16.500 9.500l5 5m0-5l-5 5"/></svg><span>Turn sound on</span></button>
+    <button id="mute" type="button" aria-pressed="false">Quiet the Navigator</button>
+    <a href="plain.html">Plain version</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="movie cover" data-film="cover">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <h1>Abijith</h1>
+      <p class="tag">Computer science student, working in AI and machine learning</p>
+    </div>
+  </section>
+
+  <section class="chapter" data-bg="sea">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <p class="film"><b>House Atreides</b><small>They hold the door.</small></p>
+      <h2 class="proj"><b>Sentinel</b><small>A sealed room for code you don’t trust yet</small></h2>
+      <button class="enter" type="button" data-dive="cinema" data-reel="caladan" aria-label="Dive into the scene: Leaving Caladan">Dive into the scene</button>
+    </div>
+  </section>
+
+  <section class="panel wide" data-shot="wide" data-say="Look down the corridor. One light. One man. He already knows how this ends.">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="title">The Door</h2>
+    <p class="cap br">Someone has to stay behind and hold it.</p>
+  </section>
+
+  <div class="row">
+    <section class="panel tall" data-shot="drop" data-say="They fall without a sound. You would not have looked up.">
+      <canvas aria-hidden="true"></canvas>
+      <p class="cap tl">Code arrives from strangers.</p>
+      <p class="cap br">Not all of it means well.</p>
+    </section>
+    <div class="stack">
+      <section class="panel" data-shot="face" data-say="Five of them. He counted before you did.">
+        <canvas aria-hidden="true"></canvas>
+        <p class="cap tl">So you do not let it into the house.</p>
+      </section>
+      <section class="panel" data-shot="guard">
+        <canvas aria-hidden="true"></canvas>
+        <p class="cap br">You give it a room, and you watch the room.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel wide" id="oath" data-shot="oath" data-say="He salutes first. Then he keeps the door.">
+    <canvas aria-hidden="true"></canvas>
+    <p class="speech"><span>May thy blade</span> <span>chip and shatter.</span></p>
+  </section>
+
+  <section class="panel wide" id="gate" data-shot="shield" data-say="This panel is thinner than the others. Shall I fold it open?">
+    <canvas aria-hidden="true"></canvas>
+    <p class="cap tl">Whatever happens in here stays in here.</p>
+    <button class="enter" type="button" data-dive="shield">Step inside: Sentinel</button>
+  </section>
+
+  <section class="movie reel" data-film="flight">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <div class="subs"><p class="sub"></p></div>
+      <button class="enter" type="button" data-dive="cinema" data-reel="flight" aria-label="Dive into the scene: The crossing">Dive into the scene</button>
+    </div>
+  </section>
+
+  <section class="chapter" data-bg="veil">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <p class="film"><b>Bene Gesserit</b><small>They speak, and it is done.</small></p>
+      <h2 class="proj"><b>AbiLang</b><small>A programming language that listens</small></h2>
+    </div>
+  </section>
+
+  <section class="panel wide page" data-shot="far" data-say="Out here the wind has worn every name off every wall. Except one.">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="title">The Listening Stone</h2>
+    <p class="cap br">Every language was invented by somebody.</p>
+  </section>
+
+  <div class="row pair">
+    <section class="panel" data-shot="carve" data-say="COOK. FLEX. LOCKIN. Do not laugh. The stone takes it seriously.">
+      <canvas aria-hidden="true"></canvas>
+      <p class="cap br">So I invented one.</p>
+    </section>
+    <section class="panel" data-shot="low">
+      <canvas aria-hidden="true"></canvas>
+      <p class="cap tl">Say it right, and the stone obeys.</p>
+    </section>
+  </div>
+
+  <section class="panel wide" data-shot="voice" data-say="The Voice is only a language that nobody gets to refuse.">
+    <canvas aria-hidden="true"></canvas>
+    <p class="cap br">Say it properly, and it has no choice.</p>
+  </section>
+
+  <section class="panel wide" data-shot="listen" data-say="It is waiting for a word. Go on. It answers strangers too.">
+    <canvas aria-hidden="true"></canvas>
+    <p class="cap tl">Say it wrong, and it tells you that too.</p>
+    <button class="enter" type="button" data-dive="stone">Step inside: AbiLang</button>
+  </section>
+
+  <section class="movie reel" data-film="gaib">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <div class="subs"><p class="sub"></p></div>
+      <button class="enter" type="button" data-dive="cinema" data-reel="gaib" aria-label="Dive into the scene: The lamp in the hall">Dive into the scene</button>
+    </div>
+  </section>
+
+  <section class="chapter" data-bg="ink">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <p class="film"><b>Mentat</b><small>They believe only what they can prove.</small></p>
+      <h2 class="proj"><b>Seraph</b><small>It reads the rules and shows what changed</small></h2>
+    </div>
+  </section>
+
+  <section class="panel wide page" data-shot="enter" data-say="Every page in this hall is a rule. The wind reads them faster than you do.">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="title">The Hall of Witnesses</h2>
+    <p class="cap br">Rules change in the night, and nobody tells you.</p>
+  </section>
+
+  <div class="row duo">
+    <section class="panel" data-shot="keeper" data-say="The keeper trusts no one. Only what is written, and where.">
+      <canvas aria-hidden="true"></canvas>
+      <p class="cap tl">So someone has to read them all.</p>
+    </section>
+    <section class="panel" data-shot="wind">
+      <canvas aria-hidden="true"></canvas>
+      <p class="cap br">Every page. Every line. Every night.</p>
+    </section>
+  </div>
+
+  <section class="panel wide" data-shot="hall" data-say="Two pages. One of them lies by a single line. Take the lamp.">
+    <canvas aria-hidden="true"></canvas>
+    <p class="cap tl">If it cannot show you where it read that, do not believe it.</p>
+    <button class="enter" type="button" data-dive="archive">Step inside: Seraph</button>
+  </section>
+
+  <section class="movie reel" data-film="throne">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <div class="subs"><p class="sub"></p></div>
+      <button class="enter" type="button" data-dive="cinema" data-reel="throne" aria-label="Dive into the scene: The great houses">Dive into the scene</button>
+    </div>
+  </section>
+
+  <section class="chapter" data-bg="dunes">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <p class="film"><b>Fremen</b><small>They read the smallest movement.</small></p>
+      <h2 class="proj"><b>SHAR</b><small>It names what is happening on camera</small></h2>
+    </div>
+  </section>
+
+  <section class="panel wide page" data-shot="square" data-say="Thousands of seats. One floor. Everything that happens, happens down there.">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="title">The Far Tower</h2>
+    <p class="cap br">From here, everyone is a few grains tall.</p>
+  </section>
+
+  <div class="row pair">
+    <section class="panel" data-shot="crowd" data-say="They all saw it. Ask them what it was, and count the answers.">
+      <canvas aria-hidden="true"></canvas>
+      <p class="cap tl">Everyone can tell you that something happened.</p>
+    </section>
+    <section class="panel" data-shot="lone">
+      <canvas aria-hidden="true"></canvas>
+      <p class="cap br">Far fewer can tell you what.</p>
+    </section>
+  </div>
+
+  <section class="panel wide" data-shot="tower" data-say="Watch first. Name it after. Most people do it the other way round.">
+    <canvas aria-hidden="true"></canvas>
+    <p class="cap tl">Look carefully, then say what you saw.</p>
+    <button class="enter" type="button" data-dive="tower">Step inside: SHAR</button>
+  </section>
+
+  <section class="movie reel" data-film="worm-rise">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <div class="subs"><p class="sub"></p></div>
+      <button class="enter" type="button" data-dive="cinema" data-reel="worm-rise" aria-label="Dive into the scene: Wormsign">Dive into the scene</button>
+    </div>
+  </section>
+
+  <section class="panel wide page" data-shot="maw" data-say="It has no eyes. It never needed them. It felt every step you took on this page.">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="title">The Rider</h2>
+    <p class="cap br">Everyone runs from it.</p>
+  </section>
+
+  <div class="row duo">
+    <section class="panel" data-shot="chani" data-say="Chani. She was riding these before you learned to be afraid of them.">
+      <canvas aria-hidden="true"></canvas>
+      <p class="cap br">Chani waits until it is close enough to touch.</p>
+    </section>
+    <section class="panel" data-shot="reins">
+      <canvas aria-hidden="true"></canvas>
+      <p class="cap tl">Then she climbs on.</p>
+    </section>
+  </div>
+
+  <section class="panel wide" data-shot="back" data-say="She is holding out the hooks. I would take them.">
+    <canvas aria-hidden="true"></canvas>
+    <p class="cap tl">“Your turn. Ride it to the last page.”</p>
+    <button class="enter" type="button" data-dive="ride">Take the hooks</button>
+  </section>
+
+  <section class="movie" id="end" data-film="end">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <div class="bye">
+        <h2><span class="a"><i style="--i:0">Of</i> <i style="--i:1">all</i> <i style="--i:2">possible</i> <i style="--i:3">futures,</i></span> <span class="b"><i style="--i:0">let</i> <i style="--i:1">us</i> <i style="--i:2">shape</i> <i style="--i:3">one</i> <i style="--i:4">together.</i></span></h2>
+        <p>I’m Abijith, a final-year Computer Science student (AI and ML) at Presidency University, Bengaluru. I graduate in May 2027.</p>
+        <p class="ways"><a href="mailto:abijithgopinath53@gmail.com" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M2.5 5.5h19v13h-19zM2.5 5.5l9.5 7.6 9.5-7.6M2.5 18.5l6.6-7.6M21.5 18.5l-6.6-7.6"/><circle cx="12" cy="13.4" r="2.7"/></svg><span>Email me</span></a><a href="resume.pdf" title="Résumé"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M5 2.5h9.5L19 7v14.500l-2.300-1.500-2.300 1.500-2.400-1.500-2.400 1.500-2.300-1.500L5 21.500zM14.500 2.500V7H19M8.500 11h7M8.500 14.200h7"/><circle cx="9.600" cy="6.900" r="1.700"/></svg><span>Résumé</span></a><a href="https://github.com/Riicko-19" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="scale(1.5)" d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg><span>GitHub</span></a><a href="https://linkedin.com/in/abijith-g-770303296" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3.500 2h17A1.500 1.500 0 0 1 22 3.500v17a1.500 1.500 0 0 1-1.500 1.500h-17A1.500 1.500 0 0 1 2 20.500v-17A1.500 1.500 0 0 1 3.500 2zM5.200 9.700v9.100h3V9.700zM6.700 5.200a1.750 1.750 0 1 0 0 3.500 1.750 1.750 0 0 0 0-3.500zM10 9.700v9.100h3v-4.500c0-1.200.4-2.200 1.650-2.200s1.450 1.100 1.450 2.300v4.400h3v-5c0-2.700-1-4.300-3.300-4.300-1.500 0-2.400.8-2.800 1.500V9.700z"/></svg><span>LinkedIn</span></a></p>
+        <small>Unofficial fan tribute. Dune and its images belong to their respective owners. Doorway figure: statue photo by Dark Horse Direct.</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside id="nav">
+  <div id="navc" aria-hidden="true"><img src="img/navigator.webp" alt=""><i></i></div>
+  <p id="say" role="status"></p>
+</aside>
+<div id="thump" aria-hidden="true"><i></i><i></i><b></b></div>
+<canvas id="worm" aria-hidden="true"></canvas>
+<div id="chani" hidden><img src="img/chani-ink.webp" alt="Chani"><p>Don’t move.</p><p>It’s all right. I have it.</p></div>
+
+<div id="dive" role="dialog" aria-modal="true" aria-label="Sentinel" hidden>
+  <canvas id="dc" aria-hidden="true"></canvas>
+  <i id="tip" aria-hidden="true"></i>
+  <p id="hint" role="status"></p>
+  <article class="card" data-for="shield">
+    <h2>Sentinel</h2>
+    <p>A sealed room for running code you don't trust yet.</p>
+    <ul>
+      <li>Each run gets its own Docker container, set up and cleared away automatically.</li>
+      <li>A monitoring agent records what happens inside as structured logs and traces.</li>
+      <li>An LLM can be plugged in to read those traces.</li>
+    </ul>
+    <p class="tools">Python, Docker, logging and monitoring</p>
+    <p>Made as part of a team.</p>
+    <a href="https://github.com/Riicko-19/Sentinel">View the code</a>
+  </article>
+  <canvas id="grains" aria-hidden="true"></canvas>
+  <div id="pages"><div id="pageA" class="sheet"></div><div id="pageB" class="sheet"></div></div>
+  <form id="speak">
+    <div id="tries"></div>
+    <label for="code">Speak AbiLang</label>
+    <div class="line"><textarea id="code" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><button type="submit">Speak</button></div>
+  </form>
+  <p id="said" class="unseen" role="status"></p>
+  <article class="card" data-for="stone">
+    <h2>AbiLang</h2>
+    <p>A small programming language where every keyword is Gen-Z slang.</p>
+    <ul>
+      <li>The lexer, parser and interpreter are written by hand in plain Python.</li>
+      <li>It has variables, conditions, loops, functions and input, with its own error messages.</li>
+      <li>This stone runs a browser copy of the same rules.</li>
+    </ul>
+    <p class="tools">Python, language design</p>
+    <a href="https://github.com/Riicko-19/abiLang">View the code</a>
+  </article>
+  <article class="card" data-for="archive">
+    <h2>Seraph</h2>
+    <p>It watches published regulations and shows what changed.</p>
+    <ul>
+      <li>It fetches each publication and fingerprints the copy, so tampering shows.</li>
+      <li>It compares versions to find what is different.</li>
+      <li>Every rule it pulls out must quote the source word for word. Quotes that are not there get thrown out and counted.</li>
+    </ul>
+    <p>The notices in this hall are made up, but the quote check follows the project's real rule.</p>
+    <p class="tools">Python, FastAPI, Pydantic, React</p>
+    <p>Made as part of a team.</p>
+    <a href="https://github.com/Riicko-19/Seraph">View the code</a>
+  </article>
+  <div id="watch"><div id="seen" role="status"></div><div id="picks" role="group" aria-label="What happened?"></div><button id="next" type="button" hidden>Next scene</button></div>
+  <article class="card" data-for="tower">
+    <h2>SHAR</h2>
+    <p>Suspicious Human Activity Recognition. It watches a surveillance video and names what kind of event it shows.</p>
+    <ul>
+      <li>46.2% correct across 14 classes. The dataset's authors reached 28.4%.</li>
+      <li>The right answer is in its top three 72.2% of the time.</li>
+      <li>It averages three simple classifiers built on four large vision models that were used as they are.</li>
+    </ul>
+    <p>It is a research project and must never be used to accuse anyone. The scenes and the tower's guesses here were written by hand for this game.</p>
+    <p class="tools">Python, PyTorch, scikit-learn</p>
+    <p>Made with Priyodip, Likith and Vishnu.</p>
+    <a href="https://github.com/Riicko-19/SHAR-CAPSTONE">View the code</a>
+  </article>
+  <div id="reel"><p class="sub"></p><div class="track" aria-hidden="true"></div><p class="load">Loading the scene</p></div>
+  <div id="found" role="status" aria-label="What I work with"></div>
+  <div class="acts"><button id="play" type="button">Pause</button><button id="skip" type="button">Next shot</button><button id="off" type="button" hidden>Get off at the last page</button><button id="again" type="button" hidden>Another notice</button><button id="light" type="button" aria-pressed="false">Light the whole hall</button><button class="snd" type="button" data-on="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9q2 3 0 6M18.5 6.5q4 5.500 0 11"/><path class="x" d="M16.500 9.500l5 5m0-5l-5 5"/></svg><span>Turn sound on</span></button><button id="show" type="button">Show the project</button><button id="back" type="button">Back to the page</button></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
