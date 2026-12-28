@@ -9,6 +9,7 @@ import {sky} from './sky.js';
 import {cinema,player,length as reelLength} from './cinema.js';
 import {sound} from './sound.js';
 import {weight} from './weight.js';
+import {full,place} from './full.js';
 import {RIDE} from './elements.js';
 const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k,ease=k=>k*k*(3-2*k);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -192,9 +193,10 @@ let prev=performance.now(),slow=0,spoke=null;
 let near=null;
 // How fast the page may move, in screens a second: slowest while a scene's song is loading or has just begun, a little quicker after that, and quicker still without sound.
 const ground=calm?null:weight({blocked:()=>D.on||busy||taking||reel.pro.on||document.body.classList.contains('held'),grip:()=>!snd.on||snd.music.mute?1.9:snd.music.fresh?.5:1.2});
+full();const mark=place([...document.querySelectorAll('main>section,main>div')],d=>ground?.shift(d));
 const view=()=>readyRide()&&(wormTex??PICS.back.tex)?(gl.activeTexture(gl.TEXTURE0),gl.bindTexture(gl.TEXTURE_2D,wormTex??PICS.back.tex[0]),{p:rideP,u:s=>rider.sky(s)}):null;
 function frame(now){
-  const gone=(now-prev)/1e3,dt=clamp(gone,.001,.1),T=now/1e3;prev=now;ground?.step(dt,gone);
+  const gone=(now-prev)/1e3,dt=clamp(gone,.001,.1),T=now/1e3;prev=now;mark();ground?.step(dt,gone);
   if(D.on){
     D.p=clamp(D.p+D.dir*dt/1.5);
     if(D.dir<0&&D.p===0){D.on=false;snd.stir();dive.hidden=true;document.body.classList.remove('held');lastY=scrollY;enter.focus({preventScroll:true});if(D.name==='archive')hall.close();if(D.name==='tower')eye.close();if(D.name==='cinema'){screen_.close();dive.style.opacity=''}speak(D.name==='cinema'?(screen_.end?'You stayed until the light came up. Few do.':'It will play again whenever you ask.'):D.name==='tower'?'You looked before you spoke. That is rarer than it sounds.':D.name==='archive'?'You asked where it was written. Keep doing that.':D.name==='stone'?'It will keep your words. Stone is patient.':D.seen?'Patience got you in. Hurrying never would.':'He will still be there if you come back.',5,2)}

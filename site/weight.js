@@ -24,6 +24,7 @@ export function weight({blocked,grip}){
     if(!e.cancelable||blocked()){rest();return}e.preventDefault();held=true;const sec=Math.max(.004,(e.timeStamp-tt)/1e3);tv+=(dy/sec-tv)*.35;ty=t.clientY;tt=e.timeStamp;owed+=dy;push(dy*.9,1)},{passive:false});
   const lift=e=>{if(!held)return;held=false;mine=null;if(e.timeStamp-tt>90)tv=0;s.goal=s.pos;s.v=clamp(tv,-W.cap*innerHeight,W.cap*innerHeight);owed+=tv*.3;push(tv*.5,W.cap*.85)};
   addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',lift,{passive:true});
+  W.shift=d=>{s.pos+=d;s.goal+=d;set=scrollY}; // the page was moved under us: carry on from there
   W.step=(dt,real)=>{W.slow+=(Math.min(real,.2)-W.slow)*.05;W.cap+=(grip()-W.cap)*ease(dt,5);
     const was=ghost;ghost+=(owed-ghost)*ease(dt,14);W.hand=(ghost-was)/Math.max(dt,.001); // how fast the hand itself is going, for the worm
     if(!W.live)return;if(blocked()||Math.abs(scrollY-set)>3){rest();return} // something else moved the page

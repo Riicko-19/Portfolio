@@ -17,7 +17,7 @@ export function prologue(calm,load){
   const end=T=>{if(!P.on)return;P.on=false;P.burst=T;box.classList.add('gone');document.body.classList.remove('pro');document.documentElement.classList.remove('pre');setTimeout(()=>box.remove(),900);P.done?.()};
   const next=()=>{const n=performance.now();if(!P.on||n<quietUntil||P.i<0)return;quietUntil=n+650;const T=n/1e3;P.i+1<LINES.length?set(P.i+1,T):end(T)};
   box.querySelector('button').onclick=()=>end(performance.now()/1e3);
-  addEventListener('wheel',next,{passive:true});box.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))next()});
+  addEventListener('wheel',next,{passive:true});box.addEventListener('pointerdown',e=>{if(!e.target.closest('button')&&!document.documentElement.classList.contains('asks'))next()});
   addEventListener('keydown',e=>{if(!P.on)return;if(e.key==='Escape')end(performance.now()/1e3);else if([' ','ArrowDown','PageDown','Enter'].includes(e.key)&&!e.target.closest?.('button')){e.preventDefault();next()}});
   // what to paint this frame, or null while the first picture is still loading
   P.draw=(T,narrow)=>{
