@@ -145,7 +145,7 @@ dc.addEventListener('pointermove',()=>D.moved=true);
 const hooks=$('[data-dive=ride]'),hookPanel=hooks.closest('.panel');let rode=false,wasBelow=null,taking=false,settled=false; // the ride is part of the story: it starts by itself on every visit, once. settled: the browser has finished putting a refreshed page back where it was
 {const settle=()=>{settled=true};if(document.readyState==='complete')settle();else addEventListener('load',()=>setTimeout(settle,400));for(const e of['wheel','touchmove','pointerdown','keydown'])addEventListener(e,settle,{once:true,passive:true,capture:true})} // a visitor who is already moving does not have to wait for that
 function ridden(){rode=true;hooks.textContent='Ride again'}
-function hookVisitor(){const r=hookPanel.getBoundingClientRect(),at=r.top+r.height/2-innerHeight/2,came=wasBelow!==null&&wasBelow>0&&at<=0;wasBelow=at;
+function hookVisitor(){const r=hookPanel.getBoundingClientRect(),at=r.top+r.height/2-innerHeight/2,came=wasBelow!==null&&wasBelow>0&&at<=0;wasBelow=at;if(Math.abs(at)<innerHeight*9)rideP?.begin(); // close enough: get the ride ready before anything else
   if(!came||!settled||rode||taking||calm||noRide())return;taking=true;need('back');readyRide();const from=performance.now();document.body.classList.add('held');scrollTo({top:scrollY+at,behavior:'instant'});lastY=scrollY;wasBelow=0;speak('She is holding out the hooks. Take them.',2,8);
   const go=()=>{if(!readyRide()&&!noRide()&&performance.now()-from<9000){setTimeout(go,60);return}taking=false;hooks.click();if(!D.on)document.body.classList.remove('held')};setTimeout(go,900)}
 /** the ride is over: the page takes the same view and carries on from there */
