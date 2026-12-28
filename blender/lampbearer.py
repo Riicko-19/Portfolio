@@ -28,3 +28,5 @@ m|=cloak|hood|arm|cuff|hand|lamp|ring|post;m=nd.gaussian_filter(m.astype(float),
 i=nd.distance_transform_edt(~nd.binary_erosion(m,iterations=2),return_distances=False,return_indices=True);rgb=rgb[i[0],i[1]]
 np.savez_compressed(O+'fig-lamp.npz',rgb=(rgb*255).astype('u1'),m=m,foot=z['foot'],mid=z['mid'],per=z['per'])
 s=Image.new('RGB',(W,H),(150,140,125));s.paste(Image.fromarray((rgb**.7*255).astype('u1')),(0,0),Image.fromarray(m));s.resize((W//2,H//2)).save(O+'lamp.png')
+# the same man without the lamp, for when he walks away -> out/fig-gone.npz
+n=m.copy();n&=~((X>466)&(Y<306));n&=~((X>484)&(Y<390));np.savez_compressed(O+'fig-gone.npz',rgb=(rgb*255).astype('u1'),m=n,foot=z['foot'],mid=z['mid'],per=z['per'])

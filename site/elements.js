@@ -91,29 +91,38 @@ void main(){
 
 // The desert from the worm's back. uGo: how far we have come. uX: how far to the side. uB: up to three spice blooms (x, z, strength).
 export const RIDE=HEAD+`
-uniform sampler2D tA;uniform float uGo,uX,uLean,uFast,uInk;uniform vec3 uB[3];
+uniform sampler2D tA;uniform float uGo,uX,uLean,uFast,uInk,uUp,uSet;uniform vec3 uB[3];
+// uUp turns the camera from the worm's back to the evening sky; uSet takes the sun under the horizon and brings the stars
+vec3 dusk(vec3 rd,vec3 L){float y=max(rd.y,0.),nt=smoothstep(.15,1.,uSet),g=max(dot(rd,L),0.),low=exp(-y*5.5);
+  vec3 c=mix(vec3(.62,.215,.075),vec3(.215,.075,.075),smoothstep(0.,.20,y));c=mix(c,vec3(.060,.036,.062),smoothstep(.12,.50,y));c=mix(c,vec3(.017,.016,.034),smoothstep(.42,.95,y));
+  c*=mix(vec3(1.),vec3(.20,.15,.34),nt);c+=vec3(1.,.40,.11)*(pow(g,5.)*.17+pow(g,34.)*.42)*(1.-.85*nt)*(.35+.65*low);
+  vec2 p=rd.xz/(rd.y+.16);float f=fbm(vec2(p.x*.55+uT*.012,p.y*1.5+3.)+.5*fb3(p*.9)),cl=smoothstep(.46,.80,f)*smoothstep(.015,.10,y)*smoothstep(.95,.30,y);vec3 lit=mix(vec3(.10,.045,.060),vec3(1.05,.36,.12),pow(g,3.)*low*1.5);c=mix(c,lit*(1.-.75*nt),cl*.62);
+  vec2 s=vec2(atan(rd.x,rd.z),rd.y)*95.,id=floor(s);float r=h(id),tw=.6+.4*sin(uT*(1.+3.*h(id+4.))+r*40.);c+=vec3(.85,.88,1.)*smoothstep(.16,.0,length(fract(s)-.5-.3*vec2(h(id+1.)-.5,h(id+2.)-.5)))*step(.965,r)*tw*smoothstep(.10,.55,y)*(.10+.75*nt)*(1.-cl);
+  float di=smoothstep(.0,.0009,g-cos(.058))*step(0.,rd.y);c=mix(c,mix(vec3(2.4,.80,.20),vec3(2.6,1.45,.62),smoothstep(-.05,.06,rd.y-L.y)),di*(1.-cl*.55));return c;}
 float ridge(vec2 p){float a=n(p),b=1.-abs(2.*a-1.);return b*b*(3.-2.*b);}
 float land(vec2 p){vec2 q=p+vec2(.9*n(p*.10),1.4*n(p*.08+4.))*3.;float a=ridge(q*vec2(.022,.034)+2.),b=ridge(q*vec2(.06,.075)+9.);return a*a*9.+b*1.5*(.35+a);}
 void main(){
   vec2 s=(2.*gl_FragCoord.xy-uR)/uR.y,v=s;float sh=uFast;v+=sh*vec2(.004*sin(uT*17.),.006*sin(uT*13.+1.)+.010*sin(uT*3.1));
   float ro=-uLean*.16+.010*sin(uT*1.1);vec2 w=mat2(cos(ro),sin(ro),-sin(ro),cos(ro))*v;
-  vec3 cam=vec3(uX,13.5+.35*sin(uT*3.1),uGo),rd=normalize(vec3(w.x+uLean*.22,w.y-.13,1.35)),L=normalize(vec3(.72,.42,.55)),hz=vec3(.60,.315,.145);
+  vec3 cam=vec3(uX,13.5+.35*sin(uT*3.1)*(1.-uUp)+3.*uUp,uGo),rd=normalize(vec3(w.x+uLean*.22,w.y+mix(-.13,.72,uUp),1.35));float ya=.918*uUp,el=mix(.434,.125,uUp)-uSet*.24;rd.xz=vec2(cos(ya)*rd.x+sin(ya)*rd.z,cos(ya)*rd.z-sin(ya)*rd.x);
+  vec3 L=vec3(.7947*cos(el),sin(el),.6070*cos(el)),hz=mix(vec3(.60,.315,.145),vec3(.46,.150,.055)*mix(vec3(1.),vec3(.20,.17,.34),smoothstep(.15,1.,uSet)),uUp);
   vec3 sky=mix(hz,vec3(.235,.135,.105),pow(clamp(rd.y*1.7,0.,1.),.7));float g=max(dot(rd,L),0.);sky+=vec3(1.,.62,.30)*(pow(g,7.)*.30+pow(g,420.)*5.);
-  sky=mix(sky,hz*1.08,smoothstep(.42,.85,fbm(vec2(rd.x*2.+uT*.03,rd.y*7.)))*.45*exp(-rd.y*3.));vec3 c=sky;
-  if(rd.y<.05){float t=6.,hit=0.;vec3 p;for(int i=0;i<64;i++){p=cam+rd*t;float d=p.y-land(p.xz);if(d<.004*t){hit=1.;break;}t+=d*.62+.006*t;if(t>420.)break;}
+  sky=mix(sky,hz*1.08,smoothstep(.42,.85,fbm(vec2(rd.x*2.+uT*.03,rd.y*7.)))*.45*exp(-rd.y*3.));if(uUp>.001)sky=mix(sky,dusk(rd,L),smoothstep(0.,.75,uUp));vec3 c=sky;
+  if(rd.y<.05){float t=6.,hit=0.;vec3 p;int far=uUp>.5?120:64;for(int i=0;i<far;i++){p=cam+rd*t;float d=p.y-land(p.xz);if(d<mix(.004,.0012,uUp)*t){hit=1.;break;}t+=d*mix(.62,.5,uUp)+mix(.006,.0035,uUp)*t;if(t>420.)break;}
+    if(uUp>.001&&rd.y<0.)c=mix(c,dusk(vec3(rd.x,0.,rd.z),L),uUp);
     if(hit>0.){float e=.10+t*.006;vec3 N=normalize(vec3(land(p.xz)-land(p.xz+vec2(e,0)),e,land(p.xz)-land(p.xz+vec2(0,e))));float fd=exp(-t*.022);
       vec2 q=p.xz+.8*vec2(n(p.xz*.5),n(p.xz*.6+5.));N=normalize(N+fd*.16*vec3(0.,0.,cos(q.y*5.+2.*n(p.xz*.8))));
-      float di=max(dot(N,L),0.),sd=smoothstep(-.2,1.2,land(p.xz)-land(p.xz+L.xz*3.)+1.);c=vec3(.62,.335,.155)*(di*sd*vec3(1.45,1.08,.78)+(.5+.5*N.y)*vec3(.16,.15,.18));
+      float di=max(dot(N,L),0.),sd=smoothstep(-.2,1.2,land(p.xz)-land(p.xz+L.xz*3.)+1.);c=vec3(.62,.335,.155)*(di*sd*mix(vec3(1.45,1.08,.78),vec3(1.5,.62,.24)*(1.-smoothstep(.3,.8,uSet)),uUp)+(.5+.5*N.y)*mix(vec3(.16,.15,.18),vec3(.085,.055,.085)*(1.-.55*uSet),uUp));
       for(int i=0;i<3;i++){vec2 e2=p.xz-uB[i].xy;float r=length(e2);c+=uB[i].z*vec3(1.6,.52,.10)*(exp(-r*r*.05)*(.5+.5*fbm(p.xz*.9-uT*.6))+.5*exp(-pow((r-6.-1.2*sin(uT*2.))*1.3,2.)));}
-      c=mix(c,hz,1.-exp(-t*t*.000022-t*.0016));}}
+      c=mix(c,mix(hz,sky,uUp*.85),1.-exp(-t*t*mix(.000022,.00005,uUp)-t*.0016));}}
   // each bloom sends up a tall burning column, so it can be seen past the worm's head
-  for(int i=0;i<3;i++){vec3 b=vec3(uB[i].x,land(uB[i].xy),uB[i].y)-cam;float z=b.z;if(uB[i].z<.01||z<1.||rd.z<.05)continue;float at=rd.x/rd.z*z-b.x,up=rd.y/rd.z*z-b.y;at+=sin(up*.11-uT*1.3)*(.5+up*.05);float wd=3.2+up*.13,e=at/wd;
+  for(int i=0;i<3;i++){vec3 b=vec3(uB[i].x,land(uB[i].xy),uB[i].y)-cam;float z=b.z;if(uB[i].z<.01||z<1.||rd.z<.05||uUp>.5)continue;float at=rd.x/rd.z*z-b.x,up=rd.y/rd.z*z-b.y;at+=sin(up*.11-uT*1.3)*(.5+up*.05);float wd=3.2+up*.13,e=at/wd;
     float f=fbm(vec2(at*.30+float(i)*7.,up*.11-uT*1.5)+.7*fb3(vec2(at*.5,up*.2-uT*.9))),m=exp(-e*e*1.4)*smoothstep(-3.,2.,up)*smoothstep(62.,18.,up);float dn=clamp(m*smoothstep(.22,.62,f)*1.5,0.,1.)*min(uB[i].z,1.);
     vec3 fire=mix(vec3(.50,.055,.010),vec3(2.6,.95,.20),smoothstep(.45,.85,f)*exp(-up*.035)+.25*exp(-up*.12));c=mix(c,fire*(1.+uB[i].z*.4),dn);c+=uB[i].z*vec3(1.1,.30,.05)*exp(-e*e*.22)*exp(-max(up,0.)*.05)*.20;}
   // the wall of sand thrown up on both sides
-  for(int i=0;i<3;i++){float z=float(i);vec2 k=vec2(abs(v.x+uLean*.3)*(1.2+z*.4)-uT*(.7+z*.35),v.y*(1.6+z*.5)-uT*(.25+.1*z));float f=fbm(k*1.7+vec2(z*5.,sign(v.x)*9.)+.6*fb3(k*2.1));float where_=smoothstep(.42,1.25,abs(v.x)+.25*v.y-.10*z)*smoothstep(.55,-.55,v.y);c=mix(c,vec3(.60,.335,.165)*(.72+.6*f),where_*smoothstep(.32,.72,f)*(.62+.3*uFast));}
+  for(int i=0;i<3;i++){float z=float(i);vec2 k=vec2(abs(v.x+uLean*.3)*(1.2+z*.4)-uT*(.7+z*.35),v.y*(1.6+z*.5)-uT*(.25+.1*z));float f=fbm(k*1.7+vec2(z*5.,sign(v.x)*9.)+.6*fb3(k*2.1));float where_=smoothstep(.42,1.25,abs(v.x)+.25*v.y-.10*z)*smoothstep(.55,-.55,v.y);c=mix(c,vec3(.60,.335,.165)*(.72+.6*f),where_*smoothstep(.32,.72,f)*(.62+.3*uFast)*(1.-smoothstep(.0,.6,uUp)));}
   // the worm: rings travelling forward under your feet
-  vec2 q=v;q.y+=.018*sin(uT*3.1+q.y*3.)+.03;q.x+=uLean*.34*smoothstep(-1.,.25,q.y)*smoothstep(-1.,.25,q.y)+.010*sin(uT*2.3+q.y*4.);
+  vec2 q=v;q.y+=.018*sin(uT*3.1+q.y*3.)+.03+uUp*2.2;q.x+=uUp*.9;q.x+=uLean*.34*smoothstep(-1.,.25,q.y)*smoothstep(-1.,.25,q.y)+.010*sin(uT*2.3+q.y*4.);
   vec2 k=vec2(q.x/2.,q.y)*.5+.5;k=(k-vec2(.5,0.))/1.10+vec2(.5,.0);if(k.y>0.&&k.y<1.&&k.x>0.&&k.x<1.){vec4 b=texture(tA,k);float al=smoothstep(.35,.85,b.a);vec3 bc=pow(b.rgb,vec3(2.2))*1.75;bc=mix(bc,hz*.9,smoothstep(.30,.62,k.y)*.42);bc=mix(bc,vec3(.60,.335,.165),smoothstep(.45,.80,fbm(vec2(v.x*2.+uT*.2,v.y*3.+uT*1.5)))*.40);c=mix(c,bc,al);}
   for(int i=0;i<3;i++){float z=3.+float(i)*2.5;vec2 a=vec2(atan(v.y+.05,v.x)*z*3.,log(length(v)+.05)*z*.55-uT*(1.6+.6*float(i))),id=floor(a);c+=vec3(1.,.72,.42)*smoothstep(.10,.0,abs(fract(a.x)-.5))*smoothstep(0.,.4,fract(a.y))*smoothstep(1.,.6,fract(a.y))*step(.90,h(id+z))*.085*uFast*smoothstep(.25,.9,length(v));}
   o=finish(c*.92,s);

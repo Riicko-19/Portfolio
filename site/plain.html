@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 body{margin:0;background:#f6efe2;color:#221a14;font:18px/1.6 Jost,system-ui,sans-serif}main{max-width:42em;margin:auto;padding:56px 24px 80px}
-h1{font-weight:400;font-size:48px;line-height:1.1;margin:0 0 12px}h2{font-weight:500;font-size:27px;margin:0 0 6px}article{border-top:1px solid #c9b99f;padding:28px 0 20px}
+h1{font-weight:400;font-size:48px;line-height:1.1;margin:0 0 12px}h2{font-weight:500;font-size:27px;margin:0 0 6px}h3{font-weight:500;font-size:20px;margin:18px 0 2px}article{border-top:1px solid #c9b99f;padding:28px 0 20px}
 a{color:#8a3a10}a:focus-visible{outline:3px solid #8a3a10;outline-offset:3px}.links a{display:inline-block;margin-right:20px;padding:8px 0}.tools{color:#66523f}li{margin:5px 0}ul{padding-left:1.2em}
 </style>
 </head>
@@ -18,14 +18,15 @@ a{color:#8a3a10}a:focus-visible{outline:3px solid #8a3a10;outline-offset:3px}.li
 <p class="links"><a href="mailto:abijithgopinath53@gmail.com">Email</a> <a href="resume.pdf">Résumé</a> <a href="https://github.com/Riicko-19">GitHub</a> <a href="https://linkedin.com/in/abijith-g-770303296">LinkedIn</a></p>
 <article>
     <h2>Sentinel</h2>
-    <p>A sealed room for running code you don't trust yet.</p>
+    <p>A sealed room for running code you don’t trust yet.</p>
     <ul>
-      <li>Each run gets its own Docker container, set up and cleared away automatically.</li>
-      <li>A monitoring agent records what happens inside as structured logs and traces.</li>
-      <li>An LLM can be plugged in to read those traces.</li>
+      <li>One click sets up a Docker container, starts the monitoring inside it and opens the code editor there.</li>
+      <li>Every second, a monitoring agent checks which programs are running in the container and reports what it sees.</li>
+      <li>The code also has a check for harmful instructions hidden in text meant for an AI. It is not connected to the server yet.</li>
     </ul>
-    <p class="tools">Python, Docker, logging and monitoring</p>
-    <p>Made as part of a team.</p>
+    <p class="tools">Python, FastAPI, Docker, SQLite</p>
+    <p class="mine"><b>My part:</b> I built the monitoring agent and the backend server that stores its reports.</p>
+    <p>Made with a team at The Bengaluru AI Hackathon, 2026.</p>
     <a href="https://github.com/Riicko-19/Sentinel">View the code</a>
   </article>
 <article>
@@ -47,7 +48,8 @@ a{color:#8a3a10}a:focus-visible{outline:3px solid #8a3a10;outline-offset:3px}.li
       <li>Every rule it pulls out must quote the source word for word. Quotes that are not there get thrown out and counted.</li>
     </ul>
     <p class="tools">Python, FastAPI, Pydantic, React</p>
-    <p>Made as part of a team.</p>
+    <p class="mine"><b>My part:</b> I rebuilt it in August 2026. It now carries on where it stopped after a crash, keeps going when a government site is down, and shows only real results.</p>
+    <p>The team’s first version came 4th at the Cardano IBW Hackathon India, 2025.</p>
     <a href="https://github.com/Riicko-19/Seraph">View the code</a>
   </article>
 <article>
@@ -60,8 +62,22 @@ a{color:#8a3a10}a:focus-visible{outline:3px solid #8a3a10;outline-offset:3px}.li
     </ul>
     <p>It is a research project and must never be used to accuse anyone.</p>
     <p class="tools">Python, PyTorch, scikit-learn</p>
+    <p class="mine"><b>My part:</b> I worked on turning the videos into features, the classifiers, the testing and the report.</p>
     <p>Made with Priyodip, Likith and Vishnu.</p>
     <a href="https://github.com/Riicko-19/SHAR-CAPSTONE">View the code</a>
+  </article>
+<article>
+    <h2>What I work with</h2>
+    <h3>AI and machine learning</h3>
+    <p><b>Building and training models:</b> PyTorch, TensorFlow, scikit-learn, transformers, CNNs, transfer learning, model training and evaluation, hyperparameter tuning</p>
+    <p><b>Working with language:</b> LangChain, retrieval-augmented generation (RAG), vector embeddings, semantic search, multi-agent orchestration, prompt engineering, NLP, document classification, metadata extraction, information retrieval</p>
+    <h3>Code and backend</h3>
+    <p><b>Languages:</b> Python (my main one), SQL, JavaScript, Java</p>
+    <p><b>Backend:</b> FastAPI, REST APIs, Node.js, Express</p>
+    <p><b>Foundations:</b> Data structures and algorithms, object-oriented programming, operating systems, database systems, cryptography and network security</p>
+    <h3>Data and cloud</h3>
+    <p><b>Data:</b> PostgreSQL, MongoDB, pandas, NumPy, data pipelines, schema design, schema-driven validation</p>
+    <p><b>Cloud and tools:</b> AWS (IAM, EC2, S3, VPC, RDS), Docker, Git and GitHub, GitHub Actions (CI/CD), pytest, artifact and configuration versioning, logging and monitoring, Linux</p>
   </article>
 <p><a href="./">See the illustrated version</a></p>
 </main></body>

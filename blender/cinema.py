@@ -1,5 +1,5 @@
 # Sets for the cutscenes. blender -b --factory-startup -P cinema.py -- outdir scale samples job,job
-# jobs: sea cliff dusk ship tower  |  thopter canyon city dunes  |  gate hall crowd
+# jobs: sea cliff dusk ship tower  |  thopter canyon city dunes  |  gate hall crowd close keeper aisle judge wall cut lamp
 import os,sys
 A=sys.argv[sys.argv.index('--')+1:];OUT,SC,SP,JOBS=A[0],float(A[1]),int(A[2]),A[3].split(',')
 HERE=os.path.dirname(os.path.abspath(__file__));exec(open(os.path.join(HERE,'common3.py')).read());exec(open(os.path.join(HERE,'standee.py'),encoding='utf-8').read())
@@ -14,7 +14,7 @@ def fb(x,y,o,seed,ridge=False):
     return s/t
 sat=lambda v:np.clip(v,0,1)
 smooth=lambda a,b,v:(lambda t:t*t*(3-2*t))(sat((v-a)/(b-a)))
-def field(X,Y,Z,mat,name='land'):return mesh(name,np.stack([X,Y,Z],-1).reshape(-1,3),quads(*X.shape),mat)
+def field(X,Y,Z,mat,name='land'):o=mesh(name,np.stack([X,Y,Z],-1).reshape(-1,3),quads(*X.shape),mat);o['gw']=X.shape[1];return o
 def skyworld(top,hor,cloud,cover=.5,sund=None,sunc=(1,.6,.3),sunk=(60,900),e=1.,low=None):
     t=W.node_tree;t.nodes.clear();N=t.nodes.new;L=t.links.new
     def ma(op,a,b=None,c=None):
@@ -44,8 +44,11 @@ def dep(p,near,far):   # like depth(), but leaves the scene as it was
     e=k.n('ShaderNodeEmission');k.l(cd.outputs['View Z Depth'],mr.inputs[0]);k.l(mr.outputs[0],e.inputs['Strength']);k.l(e.outputs[0],k.out.inputs[0])
     for o in col.objects:
         if o.name.startswith(('fog','skip')) or o.type=='LIGHT':o.hide_render=True
+    lite=[]
+    for o in [o for o in col.objects if o.type=='MESH' and o.get('gw') and len(o.data.vertices)>1e6 and not o.hide_render]:   # a lighter copy is enough for distance
+        v=np.zeros(len(o.data.vertices)*3,'f');o.data.vertices.foreach_get('co',v);v=v.reshape(-1,o['gw'],3)[::4,::4];lite.append(mesh('lite',v.reshape(-1,3),quads(*v.shape[:2])));o.hide_render=True
     vl=bpy.context.view_layer;vl.material_override=k.m;t=W.node_tree;t.nodes.clear();b=t.nodes.new('ShaderNodeBackground');b.inputs[0].default_value=(0,0,0,1);o=t.nodes.new('ShaderNodeOutputWorld');t.links.new(b.outputs[0],o.inputs[0])
-    vt,lk=S.view_settings.view_transform,S.view_settings.look;S.view_settings.look='None';S.view_settings.view_transform='Raw';C.use_denoising=False;shoot(p,8);S.view_settings.view_transform=vt;S.view_settings.look=lk;C.use_denoising=True;vl.material_override=None
+    vt,lk=S.view_settings.view_transform,S.view_settings.look;S.view_settings.look='None';S.view_settings.view_transform='Raw';C.use_denoising=False;rp=S.render.resolution_percentage;S.render.resolution_percentage=min(100,int(100*1000/S.render.resolution_x));shoot(p,8);S.render.resolution_percentage=rp;S.view_settings.view_transform=vt;S.view_settings.look=lk;C.use_denoising=True;vl.material_override=None
 def water(z0=4,z1=5000,amp=1.,calm_=1.,seed=3):
     k=Mat('water');b=k.n('ShaderNodeBsdfPrincipled');b.inputs['Base Color'].default_value=(.008,.020,.024,1);b.inputs['Roughness'].default_value=.10;b.inputs['IOR'].default_value=1.33
     g=k.n('ShaderNodeNewGeometry');n=k.n('ShaderNodeTexNoise');n.inputs['Scale'].default_value=.9;n.inputs['Detail'].default_value=8;k.l(g.outputs['Position'],n.inputs['Vector']);u=k.n('ShaderNodeBump');u.inputs['Strength'].default_value=.55;u.inputs['Distance'].default_value=.22;k.l(n.outputs[0],u.inputs['Height']);k.l(u.outputs[0],b.inputs['Normal']);k.l(b.outputs[0],k.out.inputs[0])
@@ -92,7 +95,7 @@ def rocks(mat,n,xr,yr,sr,zf,seed=1):
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4,radius=1);o=bpy.context.object;P=np.array([p.co[:] for p in o.data.vertices]);P*=(1+.55*(fb(P[:,0]*1.1+50+v*9,P[:,1]*1.1+50+P[:,2],4,60+v)-.5))[:,None];o.data.vertices.foreach_set('co',P.astype('f').ravel());o.data.materials.append(mat);o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons));V.append(o.data);bpy.data.objects.remove(o)
     for i in range(n):x,y=q.uniform(*xr),q.uniform(*yr);s=q.uniform(*sr)*q.random()**1.5+sr[0];o=link(bpy.data.objects.new('rock',q.choice(V)));o.location=(x,y,zf(x,y)+s*.1);o.scale=(s*q.uniform(.8,1.5),s*q.uniform(.8,1.4),s*q.uniform(.45,.9));o.rotation_euler=(0,0,q.uniform(0,6.3))
 for J in JOBS:
-    if J in('gate','hall','crowd','close','keeper','thopter','canyon','city','dunes'):exec(open(os.path.join(HERE,'cinema_'+('hall' if J in('gate','hall','crowd','close','keeper') else 'air')+'.py'),encoding='utf-8').read());continue
+    if J in('gate','hall','crowd','close','keeper','aisle','judge','lamp','wall','cut','thopter','canyon','city','dunes'):exec(open(os.path.join(HERE,'cinema_'+('hall' if J not in('thopter','canyon','city','dunes') else 'air')+'.py'),encoding='utf-8').read());continue
     clear()
     if J=='sea':
         water();coast(-1,95,20);coast(1,1500,40,H=240,y0=2600,y1=4600,w=4200,n=(400,700),slant=-.25);coast(-1,900,50,H=260,y0=2300,y1=4300,w=3600,n=(400,700),slant=-.2)

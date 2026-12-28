@@ -1,0 +1,56 @@
+{
+ "Stealing081": {
+  "duration_s": 41.867,
+  "exposure": "held_out",
+  "top3": [
+   {
+    "label": "Stealing",
+    "prob": 0.7891358104017046
+   },
+   {
+    "label": "Shooting",
+    "prob": 0.0615771471703839
+   },
+   {
+    "label": "Vandalism",
+    "prob": 0.059181668873255454
+   }
+  ]
+ },
+ "Robbery044": {
+  "duration_s": 15.533,
+  "exposure": "held_out",
+  "top3": [
+   {
+    "label": "Robbery",
+    "prob": 0.9267934163411459
+   },
+   {
+    "label": "Normal_Videos_event",
+    "prob": 0.025294777088978055
+   },
+   {
+    "label": "Burglary",
+    "prob": 0.014530655630450282
+   }
+  ]
+ },
+ "Fighting003": {
+  "duration_s": 103.367,
+  "exposure": "held_out",
+  "top3": [
+   {
+    "label": "Fighting",
+    "prob": 0.7627841499116685
+   },
+   {
+    "label": "Assault",
+    "prob": 0.08642241751982106
+   },
+   {
+    "label": "Normal_Videos_event",
+    "prob": 0.03928823616459138
+   }
+  ]
+ }
+}

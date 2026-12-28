@@ -49,7 +49,7 @@ void main(){
   if(uOpen<1.){float b=uOpen*2.9-.35-length(s*vec2(.62,1.))-(fbm(s*3.1)-.5)-(n(s*26.)-.5)*.07,k=smoothstep(0.,.02,b),ch=smoothstep(-.13,.0,b);film=mix(mix(vec3(.906,.875,.80),vec3(.10,.055,.03),ch*ch),film,k)+vec3(1.,.36,.07)*pow(smoothstep(.20,.0,abs(b-.02)),2.)*step(.001,uOpen)*(.5+.7*n(s*18.+uT*2.))*step(0.,b+.05);}
   o=vec4(film,1);}`;
 const BASE={uTone:[.62,.42,.25],uDust:[.93,.80,.62],uPan:[0,0],uPush:0,uSand:0,uWind:1,uHor:.3,uShake:.3,uGain:1,uLift:1.3,uWater:0,uLine:0,uVoid:0,uGlow:0,uRay:0,uMist:0,uSunAt:[.5,.5],uPlume:[0,0,0],uUp:0,uShade:0,uCon:0,uSA:1,uGrid:[1,1]};
-const COLD=[.62,.68,.72],HAZE=[.86,.80,.69];
+const COLD=[.62,.68,.72],HAZE=[.86,.80,.69],HALL={uDust:[.95,.80,.60],uCon:.8,uTone:[.58,.40,.26]};
 const flap=(T,i)=>Math.floor(T*26+i*3)%8;
 // p: picture. s: seconds. at: where the camera looks, start and end. ph: the same across for phones. z: how close. fly: what moves through the shot.
 // fly gives [x, y, half width, tilt, frame, nearness, haze, strength] for each craft; t is seconds into the shot, k runs from 0 to 1.
@@ -70,12 +70,18 @@ export const REELS={
       u:{uDust:HAZE,uSand:.12,uHor:.2,uShake:.8,uShade:.55,uTone:[.66,.42,.24]},fly:(t,k,T)=>[[mix(.40,.50,k)+.01*Math.sin(t*.8),mix(.36,.60,k)+.008*Math.sin(t*1.6),mix(.40,.17,k),.10*Math.sin(t*.7),flap(T,0),1,.03,1],[mix(.72,.60,k),mix(.50,.72,k),mix(.17,.08,k),-.06,flap(T,1),1,.22,1]]},
     {p:'dunes',s:9,at:[[.42,.56],[.40,.66]],ph:[.36,.35],z:[1.28,1.05],pan:[[-.02,.01],[.02,-.01]],push:[-.04,.22],sp:'th-rear',sa:900/560,grid:[4,2],say:'So bring your own.',
       u:{uDust:[1,.80,.56],uSand:.35,uHor:.45,uShake:.6,uSunAt:[.325,.96],uGlow:.35,uTone:[.70,.42,.22]},fly:(t,k,T)=>[[mix(.46,.355,k),mix(.62,.83,k)+.006*Math.sin(t*1.6),mix(.26,.07,k),.08*Math.sin(t*.7),flap(T,0),1,mix(.05,.35,k),1],[mix(.24,.30,k),mix(.70,.85,k),mix(.13,.045,k),.05,flap(T,1),1,mix(.18,.45,k),1],[mix(.62,.41,k),mix(.72,.86,k),mix(.11,.04,k),-.05,flap(T,2),1,mix(.2,.48,k),1]]}]},
-  gaib:{name:'The lamp in the hall',shots:[
-    {p:'gate',s:8,at:[[.5,.80],[.5,.08]],ph:[.5,.5],z:[1.12,1.30],push:[0,.14],say:'They came from every corner of the desert.',u:{uDust:[.80,.70,.56],uSand:.75,uHor:.2,uGain:1.2,uCon:.6,uTone:[.60,.42,.26]}},
-    {p:'hall',s:8,at:[[.5,.55],[.5,.42]],ph:[.5,.5],z:[1.02,1.42],pan:[[0,.02],[0,-.02]],push:[-.05,.20],say:'Thousands of them, and each one had been told a different rule.',u:{uDust:[.95,.80,.60],uGain:1.15,uCon:.8,uRay:.08,uTone:[.58,.40,.26]}},
-    {p:'close',s:11,at:[[.44,.46],[.48,.50]],ph:[.42,.44],z:[1.16,1.03],pan:[[-.004,0],[.004,0]],push:[0,.02],say:'One man walked in with a lamp and read them what was really written.',lines:[[0,5],[5.2,11,'“Ovra senti, mekh dalun.”','Read it before you believe it.']],u:{uDust:[.95,.80,.60],uGain:1.1,uCon:.8,uRay:.10,uTone:[.58,.40,.26]}},
-    {p:'crowd',up:'crowd-up',s:9,at:[[.49,.12],[.49,.10]],ph:[.49,.49],z:[1.75,1.05],push:[0,.12],say:'And he could show them where.',u:{uDust:[.95,.80,.60],uGain:1.12,uCon:.9,uRay:.16,uTone:[.58,.40,.26]},on:(t,k)=>({uUp:ease(clamp((k-.36)/.42)),uShake:.3+1.3*clamp((k-.4)*2)})},
-    {p:'elder',s:11,at:[[.44,.46],[.46,.5]],ph:[.24,.27],z:[1.12,1.02],pan:[[-.006,0],[.008,0]],push:[-.02,.07],say:'“HESH TARU!”',shout:true,lines:[[0,5,'“HESH TARU!”','It is written here!',true],[5.2,11,'“Ne vashti oru. Lumen dakh oru.”','Do not follow me. Follow the page.']],u:{uDust:[.95,.80,.60],uGain:1.15,uCon:.75,uRay:.12,uTone:[.58,.40,.26]},on:(t,k)=>({uShake:.4+1.5*Math.exp(-Math.pow((t-1.6)*1.4,2))})}]},
+  // a law is changed in the night; a stranger proves it, and refuses to be followed
+  gaib:{name:'The line cut at night',shots:[
+    {p:'gate',s:5.5,at:[[.5,.80],[.5,.08]],ph:[.5,.5],z:[1.12,1.30],push:[0,.14],say:'One night, the law was changed. Nobody was told.',u:{uDust:[.80,.70,.56],uSand:.75,uHor:.2,uGain:1.2,uCon:.6,uTone:[.60,.42,.26]}},
+    {p:'hall',s:5.5,at:[[.5,.55],[.5,.42]],ph:[.5,.5],z:[1.02,1.36],pan:[[0,.02],[0,-.02]],push:[-.05,.18],say:'By morning, thousands were obeying a line none of them had agreed to.',u:{...HALL,uGain:1.15,uRay:.08}},
+    {p:'aisle',s:6,at:[[.48,.36],[.49,.50]],ph:[.47,.48],z:[1.14,1.02],pan:[[-.006,0],[.006,0]],push:[-.03,.12],say:'Then a stranger walked in, and the whole hall turned to look.',u:{...HALL,uGain:1.25,uRay:.10}},
+    {p:'judge',s:6,at:[[.58,.50],[.55,.48]],ph:[.40,.78],z:[1.02,1.13],pan:[[.008,0],[-.008,0]],push:[.02,.10],lines:[[0,6,'“KE SENTI HESH?”','Who dares to read here?',true]],u:{...HALL,uGain:1.2,uRay:.10},on:(t,k)=>({uShake:.3+1.4*Math.exp(-Math.pow((t-.9)*3,2))})},
+    {p:'close',s:6.5,at:[[.44,.46],[.48,.50]],ph:[.42,.44],z:[1.16,1.03],pan:[[-.004,0],[.004,0]],push:[0,.02],lines:[[0,2.7,'He gave no name.'],[2.8,6.5,'“Ovra senti, mekh dalun.”','Read it before you believe it.']],u:{...HALL,uGain:1.1,uRay:.10}},
+    {p:'wall',s:7,at:[[.50,.95],[.50,.12]],ph:[.50,.50],z:[1.38,1.07],pan:[[0,.012],[0,-.012]],push:[-.02,.08],say:'He went to the wall where the law is cut, and held his lamp to one line.',u:{uDust:[1,.72,.42],uGain:1.2,uCon:.7,uSunAt:[.51,.30],uTone:[.40,.44,.52]},on:(t,k)=>({uGlow:.10+.03*Math.sin(t*9)*Math.sin(t*5.3)})},
+    {p:'cut',s:6,at:[[.34,.50],[.58,.46]],ph:[.30,.66],z:[1.42,1.10],push:[0,.05],say:'The other lines were a hundred years old. This one was cut last night.',u:{uDust:[1,.76,.48],uGain:1.15,uCon:.7,uSand:.12,uHor:.3,uShake:.5,uTone:[.62,.44,.27]},on:(t,k)=>({uSunAt:[mix(.12,.80,k),.52],uGlow:.16+.03*Math.sin(t*9)*Math.sin(t*5.3)})},
+    {p:'crowd',up:'crowd-up',s:7.5,at:[[.49,.12],[.49,.10]],ph:[.49,.49],z:[1.75,1.05],push:[0,.12],lines:[[0,2.9,'Nobody breathed.'],[3.1,7.5,'“HESH TARU!”','It is written here!',true]],u:{...HALL,uGain:1.12,uCon:.9,uRay:.16},on:(t,k)=>({uUp:ease(clamp((t-3)/2.4)),uShake:.15+1.5*clamp((t-3)*1.5)})},
+    {p:'elder',s:5,at:[[.44,.46],[.46,.5]],ph:[.24,.27],z:[1.12,1.02],pan:[[-.006,0],[.008,0]],push:[-.02,.07],say:'They would have followed him anywhere.',u:{...HALL,uGain:1.15,uCon:.75,uRay:.12,uShake:.9}},
+    {p:'lamp',s:9,at:[[.34,.12],[.50,.40]],ph:[.29,.70],z:[1.34,1.01],pan:[[-.006,0],[.006,0]],push:[-.02,.08],lines:[[0,3.6,'So he put down his lamp.'],[3.9,9,'“Ne vashti oru. Lumen dakh oru.”','Do not follow me. Follow the page.']],u:{...HALL,uGain:1.2,uSand:.10,uHor:.4,uShake:.2}}]},
   throne:{name:'The great houses',shots:[
     {p:'ship',dn:'ship-depth',s:9,asp:1.437,at:[[.5,.10],[.5,.76]],ph:[.5,.5],z:[1.14,1.03],pan:[[0,-.03],[0,.03]],push:[-.04,.26],say:'Then the great houses landed.',u:{uDust:[.93,.84,.62],uGain:1.75,uSand:.7,uHor:.24,uRay:.6,uTone:[.55,.47,.30]}},
     {p:'arena',dn:'arena-depth',s:8,at:[[.40,.55],[.62,.40]],ph:[.45,.62],z:[1.12,1.55],pan:[[-.02,0],[.02,0]],push:[0,.12],say:'They filled every seat and looked down.',u:{uDust:[.75,.75,.75],uGain:1.15,uTone:[.5,.5,.5]}},
@@ -118,7 +124,7 @@ export function player(calm,cin){
   const wake=()=>P.awake=performance.now();for(const e of['pointermove','pointerdown','keydown'])addEventListener(e,wake,{passive:true});
   go.onclick=toggle;nx.onclick=next;$('#dc').addEventListener('click',()=>{if(P.on)toggle()});
   addEventListener('keydown',e=>{if(!P.on)return;if(e.key==='ArrowRight'){e.preventDefault();next()}if(e.key==='ArrowLeft'){e.preventDefault();const f=cin.find(P.n,P.t);P.t=Math.max(0,P.t-f.t-(f.t<1.2&&f.i?REELS[P.n].shots[f.i-1].s:0));P.end=false;P.play=true;label()}if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
-  return{get name(){return P.n},get t(){return P.t},get end(){return P.end},
+  return{get name(){return P.n},get t(){return P.t},get end(){return P.end},get play(){return P.play},get len(){return P.len},
     open(n){P={on:true,n,t:0,len:length(n),play:true,end:false,px:0,py:0,awake:performance.now()};cin.ask(n);bar.textContent='';for(const s of REELS[n].shots){const i=document.createElement('i');i.style.flexGrow=s.s;bar.append(i)}line.textContent='';delete line.dataset.k;label()},
     close(){P.on=false},
     draw(dt,T,ptr,cv,w,h,open){

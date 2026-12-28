@@ -6,7 +6,7 @@
 <title>Abijith</title>
 <meta name="description" content="Final-year Computer Science student (AI and ML) in Bengaluru. Four projects, told as a comic you can step inside.">
 <meta name="theme-color" content="#04060c">
-<meta property="og:title" content="Abijith"><meta property="og:description" content="Final-year Computer Science student (AI and ML) in Bengaluru. Four projects, told as a comic you can step inside."><meta property="og:type" content="website">
+<meta property="og:title" content="Abijith"><meta property="og:description" content="Final-year Computer Science student (AI and ML) in Bengaluru. Four projects, told as a comic you can step inside."><meta property="og:type" content="website"><meta property="og:url" content="https://abijithg.vercel.app/"><meta property="og:image" content="https://abijithg.vercel.app/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A hooded figure holds up a lamp in front of a huge silent crowd"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@1,700&family=Jost:wght@300;400;500&display=swap">
@@ -126,7 +126,7 @@
     <div class="hold">
       <canvas aria-hidden="true"></canvas>
       <div class="subs"><p class="sub"></p></div>
-      <button class="enter" type="button" data-dive="cinema" data-reel="gaib" aria-label="Dive into the scene: The lamp in the hall">Dive into the scene</button>
+      <button class="enter" type="button" data-dive="cinema" data-reel="gaib" aria-label="Dive into the scene: The line cut at night">Dive into the scene</button>
     </div>
   </section>
 
@@ -141,17 +141,17 @@
   <section class="panel wide page" data-shot="enter" data-say="Every page in this hall is a rule. The wind reads them faster than you do.">
     <canvas aria-hidden="true"></canvas>
     <h2 class="title">The Hall of Witnesses</h2>
-    <p class="cap br">Rules change in the night, and nobody tells you.</p>
+    <p class="cap br">Rules still change in the night.</p>
   </section>
 
   <div class="row duo">
-    <section class="panel" data-shot="keeper" data-say="The keeper trusts no one. Only what is written, and where.">
+    <section class="panel" data-shot="keeper" data-say="The lamp he left on the sand? Somebody picked it up. Somebody always should.">
       <canvas aria-hidden="true"></canvas>
-      <p class="cap tl">So someone has to read them all.</p>
+      <p class="cap tl">So now someone walks the hall with that lamp.</p>
     </section>
     <section class="panel" data-shot="wind">
       <canvas aria-hidden="true"></canvas>
-      <p class="cap br">Every page. Every line. Every night.</p>
+      <p class="cap br">Yesterday’s page, today’s page, line by line.</p>
     </section>
   </div>
 
@@ -196,7 +196,7 @@
 
   <section class="panel wide" data-shot="tower" data-say="Watch first. Name it after. Most people do it the other way round.">
     <canvas aria-hidden="true"></canvas>
-    <p class="cap tl">Look carefully, then say what you saw.</p>
+    <p class="cap tl">Three cameras. Say nothing. The tower will name what it sees.</p>
     <button class="enter" type="button" data-dive="tower">Step inside: SHAR</button>
   </section>
 
@@ -227,8 +227,40 @@
 
   <section class="panel wide" data-shot="back" data-say="She is holding out the hooks. I would take them.">
     <canvas aria-hidden="true"></canvas>
-    <p class="cap tl">“Your turn. Ride it to the last page.”</p>
+    <p class="cap tl">“Your turn.”</p>
     <button class="enter" type="button" data-dive="ride">Take the hooks</button>
+  </section>
+
+  <section id="sky" aria-labelledby="skyh">
+    <div class="hold">
+      <canvas aria-hidden="true"></canvas>
+      <div class="skills">
+        <h2 id="skyh" tabindex="-1">What I work with</h2>
+        <section>
+          <h3>AI and machine learning</h3>
+          <h4>Building and training models</h4>
+          <p>PyTorch, TensorFlow, scikit-learn, transformers, CNNs, transfer learning, model training and evaluation, hyperparameter tuning</p>
+          <h4>Working with language</h4>
+          <p>LangChain, retrieval-augmented generation (RAG), vector embeddings, semantic search, multi-agent orchestration, prompt engineering, NLP, document classification, metadata extraction, information retrieval</p>
+        </section>
+        <section>
+          <h3>Code and backend</h3>
+          <h4>Languages</h4>
+          <p>Python (my main one), SQL, JavaScript, Java</p>
+          <h4>Backend</h4>
+          <p>FastAPI, REST APIs, Node.js, Express</p>
+          <h4>Foundations</h4>
+          <p>Data structures and algorithms, object-oriented programming, operating systems, database systems, cryptography and network security</p>
+        </section>
+        <section>
+          <h3>Data and cloud</h3>
+          <h4>Data</h4>
+          <p>PostgreSQL, MongoDB, pandas, NumPy, data pipelines, schema design, schema-driven validation</p>
+          <h4>Cloud and tools</h4>
+          <p>AWS (IAM, EC2, S3, VPC, RDS), Docker, Git and GitHub, GitHub Actions (CI/CD), pytest, artifact and configuration versioning, logging and monitoring, Linux</p>
+        </section>
+      </div>
+    </div>
   </section>
 
   <section class="movie" id="end" data-film="end">
@@ -244,28 +276,30 @@
   </section>
 </main>
 
+<button id="disc" type="button"><i aria-hidden="true"></i><span></span></button>
 <aside id="nav">
   <div id="navc" aria-hidden="true"><img src="img/navigator.webp" alt=""><i></i></div>
   <p id="say" role="status"></p>
 </aside>
 <div id="thump" aria-hidden="true"><i></i><i></i><b></b></div>
 <canvas id="worm" aria-hidden="true"></canvas>
-<div id="chani" hidden><img src="img/chani-ink.webp" alt="Chani"><p>Don’t move.</p><p>It’s all right. I have it.</p></div>
+<div id="chani" hidden><img alt="Chani"><p>Don’t move.</p><p>It’s all right. I have it.</p></div>
 
-<div id="dive" role="dialog" aria-modal="true" aria-label="Sentinel" hidden>
+<div id="dive" role="dialog" aria-modal="true" aria-label="Sentinel" tabindex="-1" hidden>
   <canvas id="dc" aria-hidden="true"></canvas>
   <i id="tip" aria-hidden="true"></i>
   <p id="hint" role="status"></p>
   <article class="card" data-for="shield">
     <h2>Sentinel</h2>
-    <p>A sealed room for running code you don't trust yet.</p>
+    <p>A sealed room for running code you don’t trust yet.</p>
     <ul>
-      <li>Each run gets its own Docker container, set up and cleared away automatically.</li>
-      <li>A monitoring agent records what happens inside as structured logs and traces.</li>
-      <li>An LLM can be plugged in to read those traces.</li>
+      <li>One click sets up a Docker container, starts the monitoring inside it and opens the code editor there.</li>
+      <li>Every second, a monitoring agent checks which programs are running in the container and reports what it sees.</li>
+      <li>The code also has a check for harmful instructions hidden in text meant for an AI. It is not connected to the server yet.</li>
     </ul>
-    <p class="tools">Python, Docker, logging and monitoring</p>
-    <p>Made as part of a team.</p>
+    <p class="tools">Python, FastAPI, Docker, SQLite</p>
+    <p class="mine"><b>My part:</b> I built the monitoring agent and the backend server that stores its reports.</p>
+    <p>Made with a team at The Bengaluru AI Hackathon, 2026.</p>
     <a href="https://github.com/Riicko-19/Sentinel">View the code</a>
   </article>
   <canvas id="grains" aria-hidden="true"></canvas>
@@ -297,10 +331,20 @@
     </ul>
     <p>The notices in this hall are made up, but the quote check follows the project's real rule.</p>
     <p class="tools">Python, FastAPI, Pydantic, React</p>
-    <p>Made as part of a team.</p>
+    <p class="mine"><b>My part:</b> I rebuilt it in August 2026. It now carries on where it stopped after a crash, keeps going when a government site is down, and shows only real results.</p>
+    <p>The team’s first version came 4th at the Cardano IBW Hackathon India, 2025.</p>
     <a href="https://github.com/Riicko-19/Seraph">View the code</a>
   </article>
-  <div id="watch"><div id="seen" role="status"></div><div id="picks" role="group" aria-label="What happened?"></div><button id="next" type="button" hidden>Next scene</button></div>
+  <div id="watch">
+    <div id="cams" role="group" aria-label="Cameras"><button type="button">Camera 1</button><button type="button">Camera 2</button><button type="button">Camera 3</button></div>
+    <div id="feed">
+      <video muted playsinline preload="none" aria-label="Security camera clip"></video><canvas aria-hidden="true"></canvas>
+      <p class="cam"></p><p class="rec" aria-hidden="true">REC</p><p id="clock" aria-hidden="true"></p><div class="bar" aria-hidden="true"><i></i></div>
+      <div id="answer" role="status" hidden><small>Prediction</small><strong></strong><span></span></div>
+    </div>
+    <div id="mind"><h2>SHAR</h2><p id="state" role="status"></p><p class="about">It can name 14 kinds of event.</p><ol id="kinds"></ol></div>
+    <div id="under"><p id="source"></p><button id="hold" type="button">Pause</button><button id="next" type="button" hidden>Next camera</button></div>
+  </div>
   <article class="card" data-for="tower">
     <h2>SHAR</h2>
     <p>Suspicious Human Activity Recognition. It watches a surveillance video and names what kind of event it shows.</p>
@@ -309,14 +353,16 @@
       <li>The right answer is in its top three 72.2% of the time.</li>
       <li>It averages three simple classifiers built on four large vision models that were used as they are.</li>
     </ul>
-    <p>It is a research project and must never be used to accuse anyone. The scenes and the tower's guesses here were written by hand for this game.</p>
+    <p>It is a research project and must never be used to accuse anyone. The three clips here are re-enactments made in Blender. The scores are its real recorded answers for real test videos of the same kind.</p>
     <p class="tools">Python, PyTorch, scikit-learn</p>
+    <p class="mine"><b>My part:</b> I worked on turning the videos into features, the classifiers, the testing and the report.</p>
     <p>Made with Priyodip, Likith and Vishnu.</p>
     <a href="https://github.com/Riicko-19/SHAR-CAPSTONE">View the code</a>
   </article>
   <div id="reel"><p class="sub"></p><div class="track" aria-hidden="true"></div><p class="load">Loading the scene</p></div>
-  <div id="found" role="status" aria-label="What I work with"></div>
-  <div class="acts"><button id="play" type="button">Pause</button><button id="skip" type="button">Next shot</button><button id="off" type="button" hidden>Get off at the last page</button><button id="again" type="button" hidden>Another notice</button><button id="light" type="button" aria-pressed="false">Light the whole hall</button><button class="snd" type="button" data-on="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9q2 3 0 6M18.5 6.5q4 5.500 0 11"/><path class="x" d="M16.500 9.500l5 5m0-5l-5 5"/></svg><span>Turn sound on</span></button><button id="show" type="button">Show the project</button><button id="back" type="button">Back to the page</button></div>
+  <div id="found" aria-hidden="true"><span>AI and machine learning</span><span>Code and backend</span><span>Data and cloud</span></div>
+  <div id="hurry"><p>In a hurry?</p><button type="button">Skip the ride</button></div>
+  <div class="acts"><button id="play" type="button">Pause</button><button id="skip" type="button">Next shot</button><button id="again" type="button" hidden>Another notice</button><button id="light" type="button" aria-pressed="false">Light the whole hall</button><button class="snd" type="button" data-on="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9q2 3 0 6M18.5 6.5q4 5.500 0 11"/><path class="x" d="M16.500 9.500l5 5m0-5l-5 5"/></svg><span>Turn sound on</span></button><button id="show" type="button">Show the project</button><button id="back" type="button">Back to the page</button></div>
 </div>
 <script type="module" src="main.js"></script>
 </body>

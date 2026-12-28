@@ -1,5 +1,10 @@
-// the tower game: scores must match what the ending says, and nobody may leave the arena floor
+// the camera demo: every answer must be one of the 14 classes, ranked, and match the recorded result it names; every clip must exist
+import {existsSync,readFileSync} from 'node:fs';
 globalThis.document={querySelector:()=>null};
-const {ROUNDS,KINDS}=await import('../site/tower.js');let bad=0,first=0,three=0;
-for(const r of ROUNDS){if(r.tower[0][0]===r.is)first++;if(r.tower.some(a=>a[0]===r.is))three++;if(!KINDS[r.is]||r.tower.reduce((s,a)=>s+a[1],0)>100)bad++;for(let t=0;t<=9;t+=.05)for(const p of r.people(t))if(![p.x,p.y].every(Number.isFinite)||Math.abs(p.x)>1.15||Math.abs(p.y)>.8)bad++}
-console.log({rounds:ROUNDS.length,towerRight:first,inTopThree:three,bad});
+const {CLIPS,KINDS}=await import('../site/tower.js'),REC=JSON.parse(readFileSync(new URL('./shar-recorded.json',import.meta.url)));let bad=[];
+if(KINDS.length!==14||new Set(KINDS).size!==14)bad.push('classes');
+for(const c of CLIPS){const r=REC[c.from],p=c.top.map(t=>t[1]);if(!r){bad.push('no record '+c.from);continue}
+  if(c.top.some(t=>!KINDS.includes(t[0]))||p.some((v,i)=>i&&v>p[i-1])||p.reduce((a,b)=>a+b)>100)bad.push('order '+c.src);
+  r.top3.forEach((t,i)=>{const l=t.label==='Normal_Videos_event'?'Nothing unusual':t.label;if(c.top[i][0]!==l||Math.abs(c.top[i][1]-t.prob*100)>.06)bad.push(`${c.from} ${i}`)});if(Math.abs(r.duration_s-c.secs)>.06)bad.push('length '+c.from);
+  for(const e of['mp4','jpg'])if(!existsSync(new URL(`../site/video/${c.src}.${e}`,import.meta.url)))bad.push(`missing ${c.src}.${e}`)}
+console.log({clips:CLIPS.length,bad});process.exitCode=bad.length?1:0;
