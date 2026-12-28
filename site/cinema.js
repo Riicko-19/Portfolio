@@ -85,9 +85,9 @@ export const REELS={
   throne:{name:'The great houses',shots:[
     {p:'ship',dn:'ship-depth',s:9,asp:1.437,at:[[.5,.10],[.5,.76]],ph:[.5,.5],z:[1.14,1.03],pan:[[0,-.03],[0,.03]],push:[-.04,.26],say:'Then the great houses landed.',u:{uDust:[.93,.84,.62],uGain:1.75,uSand:.7,uHor:.24,uRay:.6,uTone:[.55,.47,.30]}},
     {p:'arena',dn:'arena-depth',s:8,at:[[.40,.55],[.62,.40]],ph:[.45,.62],z:[1.12,1.55],pan:[[-.02,0],[.02,0]],push:[0,.12],say:'They filled every seat and looked down.',u:{uDust:[.75,.75,.75],uGain:1.15,uTone:[.5,.5,.5]}},
-    {p:'throne',s:8,asp:16/9,at:[[.30,.72],[.42,.70]],ph:[.40,.44],z:[1.75,1.50],pan:[[-.02,0],[.02,.006]],push:[-.03,.12],say:'From up here, people look very small.',u:{uDust:[1,.72,.36],uRay:.22,uTone:[.20,.50,.46]}},
-    {p:'throne-near',s:7,at:[[.49,.50],[.50,.50]],ph:[.49,.51],z:[1.16,1.03],pan:[[-.008,0],[.008,.003]],push:[-.02,.05],say:'So look twice before you say what you saw.',u:{uDust:[1,.72,.36],uShake:.2,uTone:[.20,.50,.46]}},
-    {p:'throne',s:9,asp:16/9,at:[[.60,.42],[.46,.62]],ph:[.60,.62],z:[1.55,1.02],pan:[[.03,0],[-.03,.008]],push:[.10,-.05],say:'It is easy to be wrong about what they are doing.',u:{uDust:[1,.72,.36],uRay:.22,uSand:.2,uHor:.55,uTone:[.20,.50,.46]}}]},
+    {p:'paul-wide',s:8,asp:16/9,at:[[.30,.72],[.42,.70]],ph:[.40,.44],z:[1.75,1.50],pan:[[-.02,0],[.02,.006]],push:[-.03,.12],say:'From up here, people look very small.',u:{uDust:[1,.72,.36],uRay:.22,uTone:[.20,.50,.46]}},
+    {p:'paul-close',s:7,at:[[.49,.50],[.50,.50]],ph:[.49,.51],z:[1.16,1.03],pan:[[-.008,0],[.008,.003]],push:[-.02,.05],say:'So look twice before you say what you saw.',u:{uDust:[1,.72,.36],uShake:.2,uTone:[.20,.50,.46]}},
+    {p:'paul-wide',s:9,asp:16/9,at:[[.60,.42],[.46,.62]],ph:[.60,.62],z:[1.55,1.02],pan:[[.03,0],[-.03,.008]],push:[.10,-.05],say:'It is easy to be wrong about what they are doing.',u:{uDust:[1,.72,.36],uRay:.22,uSand:.2,uHor:.55,uTone:[.20,.50,.46]}}]},
   'worm-rise':{name:'Wormsign',shots:[
     {p:'dunes',s:8,at:[[.50,.50],[.46,.44]],ph:[.52,.46],z:[1.10,1.36],push:[0,.18],say:'You kept walking, and the desert heard you.',u:{uDust:[.93,.68,.42],uSand:.6,uHor:.45,uSunAt:[.325,.96],uGlow:.2,uTone:[.70,.40,.20]},on:(t,k)=>({uPlume:[mix(.64,.47,k),mix(.60,.40,k*k),mix(.05,.24,k*k)],uShake:.3+1.6*k*k})},
     {p:'worm-rise',s:9,asp:16/9,at:[[.46,.10],[.46,.16]],ph:[.46,.46],z:[2.1,1.7],push:[0,.10],say:'First the sand moves. Then the light goes.',u:{uDust:[.90,.62,.38],uSand:1,uHor:.14,uTone:[.70,.40,.20]},on:(t,k)=>({uShake:.6+1.2*k})},
