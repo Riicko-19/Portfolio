@@ -144,10 +144,11 @@ $('#back').onclick=leave;$('#show').onclick=()=>{if(D.name!=='shield')$('#show')
 addEventListener('keydown',e=>{if(!D.on)return;if(e.key==='Escape')leave();if(e.key==='Tab'){const f=[...dive.querySelectorAll('button,a,textarea')].filter(n=>n.offsetParent&&getComputedStyle(n).visibility!=='hidden'),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 dc.addEventListener('pointermove',()=>D.moved=true);
 // The ride is part of the story: scrolling down to its page starts it, once a visit. It can always be skipped, and both ways end under the sky.
-const hooks=$('[data-dive=ride]'),hookPanel=hooks.closest('.panel');let rode=false,wasBelow=null,taking=false;try{rode=sessionStorage.rode==='1'}catch{}
-function ridden(){rode=true;try{sessionStorage.rode='1'}catch{}hooks.textContent='Ride again'}if(rode)ridden();
+const hooks=$('[data-dive=ride]'),hookPanel=hooks.closest('.panel');let rode=false,wasBelow=null,taking=false,settled=false; // the ride is part of the story: it starts by itself on every visit, once. settled: the browser has finished putting a refreshed page back where it was
+{const settle=()=>{settled=true};if(document.readyState==='complete')settle();else addEventListener('load',()=>setTimeout(settle,400));for(const e of['wheel','touchmove','pointerdown','keydown'])addEventListener(e,settle,{once:true,passive:true,capture:true})} // a visitor who is already moving does not have to wait for that
+function ridden(){rode=true;hooks.textContent='Ride again'}
 function hookVisitor(){const r=hookPanel.getBoundingClientRect(),at=r.top+r.height/2-innerHeight/2,came=wasBelow!==null&&wasBelow>0&&at<=0;wasBelow=at;
-  if(!came||rode||taking||calm||noRide)return;taking=true;need('back');document.body.classList.add('held');scrollTo({top:scrollY+at,behavior:'instant'});lastY=scrollY;wasBelow=0;speak('She is holding out the hooks. Take them.',2,8);
+  if(!came||!settled||rode||taking||calm||noRide)return;taking=true;need('back');document.body.classList.add('held');scrollTo({top:scrollY+at,behavior:'instant'});lastY=scrollY;wasBelow=0;speak('She is holding out the hooks. Take them.',2,8);
   setTimeout(()=>{taking=false;hooks.click();if(!D.on)document.body.classList.remove('held')},900)}
 /** the ride is over: the page takes the same view and carries on from there */
 function land(){D.on=false;D.dir=0;D.p=0;rider.close();snd.stir();dive.hidden=true;dive.className='';document.body.classList.remove('held');scrollTo({top:heaven.rest(),behavior:'instant'});lastY=scrollY;wasBelow=-1;vel=avg=heat=told=0;$('#sky').classList.add('lit');$('#sky h2').focus({preventScroll:true})}
