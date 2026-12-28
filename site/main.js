@@ -76,13 +76,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>panels.find(p=>p.el===e.targ
 const near_=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){need(panels.find(p=>p.el===e.target).shot);near_.unobserve(e.target)}}),{rootMargin:'300% 0px'});panels.forEach(p=>near_.observe(p.el));
 
 // The Navigator: a cut-out picture that leans towards the pointer; the light in his visor answers what happens
-const nav=$('#nav'),say=$('#say'),mute=$('#mute');let sayUntil=0,sayRank=0;const navc=$('#navc');let lean=0,glow=.35,duck=0,hideHim=false,up=0;
+const nav=$('#nav'),say=$('#say'),mute=$('#mute');let sayUntil=0,sayRank=0;const navc=$('#navc');let lean=0,glow=.35,duck=0,hideHim=false,up=0,shown=false,hid=1,clear=0,wait=0;
 function pose(t,look,heat,talk){lean+=(look-lean)*.06;const w=Math.min(heat/2.4,1);duck+=((hideHim?1.05:0)-duck)*.2;glow+=((.3+.5*talk+.5*w)-glow)*.12;
   navc.style.transform=calm?'none':`translateY(${(4+Math.sin(t*.8)*3+duck*navc.offsetHeight).toFixed(2)}px) rotate(${(lean*3.2+w*Math.sin(t*31)*.9).toFixed(2)}deg)`;
   navc.style.setProperty('--glow',(glow+(calm?0:.08*Math.sin(t*(1.3+w*9)))).toFixed(3))}
 
-function speak(t,secs=5,rank=0){const now=performance.now();if(now<sayUntil&&rank<sayRank)return false;say.textContent=t;say.classList.add('on');sayUntil=now+secs*1e3;sayRank=rank;return true}
-// Keep clear of anything people need to read or press: the box slides up to free space, or waits if there is none.
+function speak(t,secs=5,rank=0){const now=performance.now();if(now<sayUntil&&rank<sayRank)return false;say.textContent=t;if(!shown)say.classList.add('tuck');say.classList.add('on');wait=0;clear=.25;sayUntil=now+secs*1e3;sayRank=rank;return true}
+// Keep clear of anything people need to read or press. His words belong to him: the box stays where it opened, beside him, and fades when he ducks or something comes past.
+// It takes another place only while it is out of sight, and a line waits three seconds at most for its turn.
 const busyBits=[...document.querySelectorAll('.cap,.speech span,.enter,.title,.tag')];
 function makeRoom(dt){
   const near=[];for(const e of busyBits){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&(!e.matches('.speech span')||+e.style.getPropertyValue('--o')>.02))near.push(r)}
@@ -90,10 +91,11 @@ function makeRoom(dt){
   const hit=(l,t,r,b,L)=>L.some(q=>q.left<r&&q.right>l&&q.top<b&&q.bottom>t);
   const nl=n.left+navc.offsetLeft,nt=n.top+navc.offsetTop;hideHim=hit(nl,nt-6,nl+navc.offsetWidth,innerHeight,near);
   if(calm)navc.style.visibility=hideHim?'hidden':'visible';
-  if(!say.classList.contains('on'))return;
+  hid=shown?0:hid+dt;if(!say.classList.contains('on')){shown=false;return}
   const l=n.left+say.offsetLeft,t=n.top+say.offsetTop,w=say.offsetWidth,h=say.offsetHeight,all=[...near,th,hd],free=u=>!hit(l-4,t-u-pad,l+w+4,t-u+h+pad,all);
-  let spot=free(up)?up:-1;if(spot<0||up>0&&free(0))for(let u=Math.min(0,innerHeight-10-t-h);u<innerHeight*.62;u+=12)if(free(u)){spot=u;break}
-  if(spot<0){say.classList.add('tuck');sayUntil+=dt*1e3}else{up=spot;say.style.setProperty('--up',-up+'px');say.classList.remove('tuck')}}
+  const away=hideHim||duck>.3;if(shown){if(!away&&free(up))return;shown=false;clear=0;say.classList.add('tuck');return}
+  let spot=-1;if(!away)for(let u=Math.max(0,t+h+10-innerHeight);u<navc.offsetHeight*.8;u+=12)if(free(u)){spot=u;break}
+  clear=spot<0?0:clear+dt;if(clear>.25&&hid>.25){up=spot;say.style.setProperty('--up',-up+'px');say.classList.remove('tuck');shown=true}else if(wait<3){wait+=dt;sayUntil+=dt*1e3}}
 mute.onclick=()=>{const q=nav.classList.toggle('off');mute.setAttribute('aria-pressed',q);mute.textContent=q?'Call the Navigator':'Quiet the Navigator'};
 const ptr={x:0,y:0};for(const k of['pointermove','pointerdown'])addEventListener(k,e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
 
